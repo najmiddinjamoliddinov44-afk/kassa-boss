@@ -380,6 +380,23 @@ body.paying .kgrid>.card.sticky #cart{min-height:56px}
   #payBox .pyi>button.btn{font-size:16px!important;padding:8px 10px!important}
   #confirmBtn.paygo{font-size:15px!important}
 }
+/* kassa monitori (1024 piksel): 3 ustun */
+@media(min-width:861px) and (max-width:1150px){
+  main{padding:8px 10px}
+  nav button{padding:9px 16px!important}
+  .kgrid{grid-template-columns:minmax(0,1fr) 318px!important;gap:10px}
+  .kgrid>.card.sticky{padding:14px;border-radius:36px}
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+  .pbtn{min-height:104px!important;padding:9px 12px!important}
+  .pw .pbtn{padding-left:18px!important;padding-right:30%!important;border-radius:36px!important}
+  .pw .dots{width:27%!important;border-radius:30px!important}
+  .pbtn b{font-size:18px!important;line-height:1.1}.pbtn .pr{font-size:20px!important}.pbtn .st{font-size:14px!important}
+  .cats{gap:5px}.cats button{padding:9px 13px!important;font-size:17px!important}
+  .cartline{padding:6px 6px 6px 16px}.cartline .nm{font-size:17px;min-width:0;overflow-wrap:anywhere}.cartline .nm small{font-size:13px}
+  .cartline .q button{width:44px!important;height:44px!important;font-size:24px!important}
+  .cartline .q [data-qty]{width:54px!important;font-size:21px!important}
+  #confirmBtn.paygo{font-size:19px!important}
+}
 </style>
 <script>
 (function(){
