@@ -51,7 +51,7 @@ h2{font-size:17px;margin:0 0 8px}
 </style>
 <header>
   <h1 id="shopName">Kassa</h1>
-  <span id="cloud" style="font-size:14px;font-weight:700;color:var(--mut)"></span><span id="kasser"></span>
+  <span id="cloud" style="font-size:14px;font-weight:700;color:var(--mut)"></span><button class="btn sm" id="cloudRef" title="Yangilash">🔄 Yangilash</button><span id="kasser"></span>
   <span id="clock"></span>
   <button id="themeBtn" aria-label="Kun/Tun" style="position:relative;width:92px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;padding:0;flex:none"><span id="themeKnob" style="position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;background:var(--pri);transition:transform .25s ease;display:flex;align-items:center;justify-content:center;font-size:21px"></span></button>
 </header>
@@ -414,6 +414,10 @@ body.paying .kgrid>.card.sticky #cart{min-height:56px}
 .qh td{background:var(--bg);font-weight:800;color:var(--pri);padding:12px 6px 8px;font-size:17px}
 .qt td{font-weight:800;font-size:19px;border-top:3px solid var(--ink);padding-top:12px}
 .qn{font-size:1.2em}
+/* harfli klaviatura: oddiy tugmalar */
+#kb:not(.num) button{border-radius:8px!important}
+input:read-only:focus,textarea:read-only:focus{outline:3px solid var(--pri);outline-offset:-1px}
+#cloudRef{white-space:nowrap;min-width:46px}#cloudRef:disabled{opacity:.6}html[data-boss] #cloudRef{display:none}
 </style>
 <script>
 (function(){
@@ -565,18 +569,19 @@ try{var cc=JSON.parse(localStorage.getItem('kassa_cloud')||'null');if(cc&&cc.url
   try{CLOUD.pw=decodeURIComponent(m[1])}catch(e){return}
   try{localStorage.setItem('kassa_cloud',JSON.stringify(CLOUD))}catch(e){}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
-var cl={dirty:false,last:0,err:'',busy:false,timer:0};
+var APPV='20261223023105';
+var cl={dirty:false,last:0,err:'',busy:false,timer:0,net:true,seen:0};
 function cloudPaint(){var el=document.getElementById('cloud');if(!el||BOSS)return;
   if(!CLOUD.pw){el.textContent='☁ ulanmagan — bosing';el.style.color='var(--warn)';return}
-  var t=cl.err?'⚠ internet/xato':(cl.dirty?'⏳ yuborilmoqda':(cl.last?'☁ ✓ '+hm(cl.last):'☁'));
-  el.textContent=t;el.style.color=cl.err?'var(--bad)':(cl.dirty?'var(--warn)':'var(--ok)')}
+  var bad=cl.err||!cl.net,t=!cl.net?'⚠ internet yo\'q':(cl.err?'⚠ internet/xato':(cl.dirty?'⏳ yuborilmoqda':(cl.last?'☁ ✓ '+hm(Math.max(cl.last,cl.seen)):'☁')));
+  el.textContent=t;el.style.color=bad?'var(--bad)':(cl.dirty?'var(--warn)':'var(--ok)')}
 function cloudSched(now){if(BOSS)return;cl.dirty=true;clearTimeout(cl.timer);cl.timer=setTimeout(cloudPush,now?0:15000);cloudPaint()}
 function cloudPush(cb){
   if(BOSS||cl.busy){return}
   if(!CLOUD.pw){if(cb)cb(false,'parol kerak');return}
   if(!cl.synced){if(cl.pulling){if(cb)cb(false,'ulanmoqda, biroz kuting');return}return cloudPull(cb)}
-  cl.busy=true;cl.dirty=false;
-  var done=function(ok,msg){cl.busy=false;if(!ok){cl.dirty=true;cl.err=msg||'xato'}else{cl.err='';cl.last=Date.now()}cloudPaint();if(cb)cb(ok,msg)};
+  cl.busy=true;cl.dirty=false;var sTs=S._ts||0,sN=S.nsale;
+  var done=function(ok,msg){cl.busy=false;if(!ok){cl.dirty=true;cl.err=msg||'xato'}else{cl.err='';cl.net=true;cl.last=Date.now();bootTs=sTs;bootN=sN}cloudPaint();if(cb)cb(ok,msg)};
   try{
     fetch(CLOUD.url+'/rest/v1/rpc/push_snap',{method:'POST',headers:{'apikey':CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({p_key:CLOUD.pw||'',p_day:today(),p_data:S})})
     .then(function(r){if(r.ok)return done(true);return r.text().then(function(t){if(/bad key/.test(t)){CLOUD.pw='';try{localStorage.setItem('kassa_cloud',JSON.stringify(CLOUD))}catch(e){}}done(false,r.status+' '+t.slice(0,140))})})
@@ -584,6 +589,36 @@ function cloudPush(cb){
   }catch(e){done(false,String(e))}
 }
 setInterval(function(){if(!BOSS&&cl.dirty&&!cl.busy)cloudPush()},60000);
+/* har daqiqada internetni tekshiradi: belgi yonidagi vaqt "shu paytgacha hammasi saqlangan" degani */
+function cloudPing(){
+  if(BOSS||!CLOUD.pw)return;
+  fetch(CLOUD.url+'/auth/v1/health',{mode:'no-cors',cache:'no-store'}).then(function(){var was=cl.net;cl.net=true;cl.seen=Date.now();cloudPaint();if(!was&&cl.dirty&&!cl.busy)cloudPush()}).catch(function(){cl.net=false;cloudPaint()});
+}
+setInterval(cloudPing,60000);window.addEventListener('offline',function(){cl.net=false;cloudPaint()});
+/* yangilash tugmasi: ma'lumotni solishtiradi va yuboradi, keyin dasturning yangi versiyasini tekshiradi */
+function refreshAll(){
+  var b=$('#cloudRef');if(b.disabled)return;b.disabled=true;b.textContent='⏳';
+  var end=function(m){m=String(m||'').replace(/(TypeError: )?(Failed to fetch|NetworkError[^.]*|Load failed)/,'internet yo\'q');b.disabled=false;b.textContent='🔄 Yangilash';if(m)toast(m)};
+  var ver=function(m){
+    if(!/^https?:$/.test(location.protocol))return end(m);
+    fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      var x=/var APPV='([^']+)'/.exec(t);
+      if(x&&x[1]!==APPV){
+        if(payMode||Object.keys(cart).length)return end('Yangi versiya bor. Avval chekni tugating, keyin yana bosing');
+        toast('Yangi versiya o\'rnatilmoqda...');return setTimeout(function(){location.replace(location.pathname+'?v='+Date.now())},900);
+      }
+      end(m);
+    }).catch(function(){end(m)});
+  };
+  if(!CLOUD.pw)return ver('☁ ulanmagan: yonidagi yozuvni bosib, kodni kiriting');
+  if(cl.busy){return setTimeout(function(){b.disabled=false;refreshAll()},1500)}
+  cl.synced=false;clearTimeout(cl.timer);
+  cloudPull(function(ok,m){
+    if(!ok)return ver('Yuborilmadi: '+(m||'internet yo\'q')+'. Savdo kompyuterda saqlangan');
+    clearTimeout(cl.timer);if(!cl.dirty)return ver('Yangilandi ✓');
+    cloudPush(function(k,e){ver(k?'Yangilandi ✓ Hammasi internetda saqlandi':'Yuborilmadi: '+e+'. Savdo kompyuterda saqlangan')});
+  });
+}
 window.addEventListener('online',function(){if(!BOSS&&cl.dirty)cloudPush()});
  
 function dlBackup(){try{var n=new Date(),p=function(x){return (x<10?'0':'')+x};var fn='Kassa-zaxira-'+n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+'_'+p(n.getHours())+p(n.getMinutes())+'.json';var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);return fn}catch(e){return ''}}
@@ -1565,6 +1600,7 @@ document.addEventListener('change',function(e){
 var mwDown=false;$('#modalWrap').addEventListener('pointerdown',function(e){mwDown=e.target===this&&!document.body.classList.contains('kbo')});
 $('#modalWrap').addEventListener('click',function(e){if(e.target===this&&mwDown)closeModal();mwDown=false});
 function tick(){var d=new Date();$('#clock').textContent=today()+'  '+pad(d.getHours())+':'+pad(d.getMinutes())}
+$('#cloudRef').addEventListener('click',refreshAll);
 $('#cloud').addEventListener('click',function(){if(!BOSS&&!CLOUD.pw)cloudAsk(cloudBoot)});
 function tapShop(){
   taps++;clearTimeout(tapTimer);tapTimer=setTimeout(function(){taps=0},3000);
@@ -1602,7 +1638,8 @@ function cloudPull(cb){
     var ct=o&&o.data&&o.data.products?(o.data._ts||0):0;
     if(ct>(S._ts||0)||(ct>bootTs&&S.nsale==bootN)){
       S=o.data;ensure();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-      cl.dirty=false;cl.last=Date.now();cloudPaint();cart={};payMode=false;
+      bootTs=S._ts||0;bootN=S.nsale;
+      cl.dirty=false;cl.net=true;cl.last=Date.now();cloudPaint();cart={};payMode=false;
       if(cur&&!S.shifts.some(function(z){return z.id==cur.sid})){S.shifts.push({id:cur.sid,cid:cur.id,name:cur.name,in:cur.t});save()}
       $('#shopName').textContent=S.shop;if(!adminOK)show('kassa');
       toast('Bulutdan yuklandi. Oxirgi faollik: '+(ct?new Date(ct).toLocaleString('ru-RU'):''));if(cb)cb(true);
@@ -1656,11 +1693,12 @@ function boss(){
   function okEl(el){
     if(document.documentElement.dataset.boss)return false;
     if(!el||!el.tagName)return false;
-    if(el.tagName=='TEXTAREA')return !el.readOnly&&!el.disabled;
-    if(el.tagName!='INPUT'||el.readOnly||el.disabled)return false;
+    var ro=el.readOnly&&!el._kro;
+    if(el.tagName=='TEXTAREA')return !ro&&!el.disabled;
+    if(el.tagName!='INPUT'||ro||el.disabled)return false;
     return ['text','number','search','tel','password','email',''].indexOf((el.getAttribute('type')||'').toLowerCase())>=0;
   }
-  function isNum(el){var t=(el.getAttribute('type')||'').toLowerCase();return t=='number'||t=='tel'||el.getAttribute('inputmode')=='numeric'||el.getAttribute('data-kbnum')!=null}
+  function isNum(el){var t=(el.getAttribute('type')||'').toLowerCase();if(el.getAttribute('inputmode')=='numeric')el._knum=1;return t=='number'||t=='tel'||el._knum||el.getAttribute('data-kbnum')!=null}
   function fire(el,type){el.dispatchEvent(new Event(type,{bubbles:true}))}
   function setH(){document.documentElement.style.setProperty('--kbh',kb.classList.contains('on')?kb.offsetHeight+'px':'0px')}
   function key(k,cls,lab){return '<button type="button" data-kk="'+k.replace(/"/g,'&quot;')+'"'+(cls?' class="'+cls+'"':'')+'>'+(lab||k)+'</button>'}
@@ -1688,7 +1726,7 @@ function boss(){
   }
   function show(el){
     cur=el;
-    if(!el.getAttribute('inputmode'))el.setAttribute('inputmode','none');
+    el.setAttribute('inputmode','none');
     shift=false;
     build();document.body.classList.add('kbo');setH();
     setTimeout(function(){setH();try{el.scrollIntoView({block:'center',behavior:'auto'})}catch(e){}},30);
@@ -1697,6 +1735,16 @@ function boss(){
     if(cur&&document.contains(cur))fire(cur,'change');
     cur=null;kb.className='';kb.innerHTML='';document.body.classList.remove('kbo');setH();
   }
+  /* Windows klaviaturasi chiqmasin: barmoq bilan bosilganda maydon tizim uchun "faqat o'qish" bo'ladi,
+     yozuvni ekran klaviaturasi o'zi qo'yadi. Oddiy klaviatura yoki sichqonchada hammasi odatdagidek */
+  function fieldOf(t){if(!t||!t.closest)return null;var l=t.closest('label');var el=t.closest('input,textarea')||(l&&l.control)||null;return el&&okEl(el)?el:null}
+  document.addEventListener('pointerdown',function(e){
+    var el=fieldOf(e.target);if(!el)return;isNum(el);
+    if(e.pointerType=='mouse'){if(el._kro){el.readOnly=false;el._kro=0}return}
+    el.setAttribute('inputmode','none');el.readOnly=true;el._kro=1;
+  },true);
+  document.addEventListener('keydown',function(e){var el=e.target;if(e.isTrusted&&el&&el._kro){el.readOnly=false;el._kro=0}},true);
+  document.addEventListener('focusout',function(e){var el=e.target;if(el&&el._kro)setTimeout(function(){if(document.activeElement!==el){el.readOnly=false;el._kro=0}},0)});
   document.addEventListener('focusin',function(e){if(okEl(e.target)){clearTimeout(hideT);hideT=0;if(cur&&cur!==e.target&&document.contains(cur))fire(cur,'change');show(e.target)}});
   document.addEventListener('pointerdown',function(e){
     if(!cur)return;
