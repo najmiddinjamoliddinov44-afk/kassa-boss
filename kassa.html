@@ -418,6 +418,19 @@ body.paying .kgrid>.card.sticky #cart{min-height:56px}
 #kb:not(.num) button{border-radius:8px!important}
 input:read-only:focus,textarea:read-only:focus{outline:3px solid var(--pri);outline-offset:-1px}
 #cloudRef{white-space:nowrap;min-width:46px}#cloudRef:disabled{opacity:.6}html[data-boss] #cloudRef{display:none}
+/* raqamli oynalar: kassa ekraniga to'liq sig'adi, OK doim katta */
+#modal{max-height:96vh!important}
+#modal [data-pad],#modal [data-qk],#modal [data-vk]{height:clamp(46px,9.4vh,88px);padding:0!important}
+.ckw{display:flex;flex-direction:column;gap:8px}
+.ckh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.ckh h2{margin:0}.ckh span{color:var(--mut)}
+.ckt{display:flex;gap:8px}.ckt .btn{flex:1;min-width:0;height:clamp(42px,7.2vh,60px);padding:0 6px;font-size:19px}
+.ckq{font-weight:800;font-size:18px;color:var(--pri);text-align:center}
+.ckn{font-size:34px;line-height:1.1;font-weight:800;text-align:center;border-bottom:2px solid var(--line)}.ckn small{font-size:18px;color:var(--mut)}
+.cki{text-align:center;font-weight:700;line-height:1.2;min-height:40px;display:flex;flex-direction:column;justify-content:center}
+.cki br{display:none}
+.ckk{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.ckk .btn{height:clamp(42px,7.6vh,66px);padding:0;font-size:26px}
+.cko{display:flex;gap:10px;position:sticky;bottom:0;background:var(--card);padding-top:2px}
+.cko .btn{height:clamp(62px,10.8vh,86px);padding:0 10px;font-size:22px}.cko .btn:first-child{flex:2.2;font-size:30px;font-weight:800}.cko .btn:last-child{flex:1}
 </style>
 <script>
 (function(){
@@ -569,7 +582,7 @@ try{var cc=JSON.parse(localStorage.getItem('kassa_cloud')||'null');if(cc&&cc.url
   try{CLOUD.pw=decodeURIComponent(m[1])}catch(e){return}
   try{localStorage.setItem('kassa_cloud',JSON.stringify(CLOUD))}catch(e){}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
-var APPV='20261223023105';
+var APPV='20261223033505';
 var cl={dirty:false,last:0,err:'',busy:false,timer:0,net:true,seen:0};
 function cloudPaint(){var el=document.getElementById('cloud');if(!el||BOSS)return;
   if(!CLOUD.pw){el.textContent='☁ ulanmagan — bosing';el.style.color='var(--warn)';return}
@@ -815,19 +828,21 @@ function groupRows(rows,rowOf){
 function renderSemi(){
   $('#sBody').innerHTML=S.semi.map(function(w){
     var la=w.last;
-    return '<tr><td><b>'+esc(w.name)+'</b>'+(la?'<br><small style="color:var(--mut)">'+who(la)+' · '+(la.d>0?'+':'')+r2(la.d)+' · '+(la.date==today()?'':la.date+' ')+hm(la.t)+'</small>':'')+'</td><td class="r">'+(Math.round(w.qty*100)/100)+' '+esc(w.unit)+'</td><td><input type="number" min="0" step="any" data-sq="'+w.id+'" style="width:100px"></td><td style="white-space:nowrap"><button class="btn sm ok" data-sin="'+w.id+'">+ Qo\'shish</button> <button class="btn sm" data-sout="'+w.id+'">− Ishlatildi</button> <button class="btn sm" data-sset="'+w.id+'">= Qoldiq</button> <button class="btn sm bad" data-sdel="'+w.id+'">✕</button></td></tr>';
+    return '<tr><td><b>'+esc(w.name)+'</b>'+(la?'<br><small style="color:var(--mut)">'+who(la)+' · '+(la.d>0?'+':'')+r2(la.d)+' · '+(la.date==today()?'':la.date+' ')+hm(la.t)+(la.nt?' · '+esc(la.nt):'')+'</small>':'')+'</td><td class="r">'+(Math.round(w.qty*100)/100)+' '+esc(w.unit)+'</td><td><input type="number" min="0" step="any" data-sq="'+w.id+'" style="width:100px"></td><td style="white-space:nowrap"><button class="btn sm ok" data-sin="'+w.id+'">+ Qo\'shish</button> <button class="btn sm" data-sout="'+w.id+'">− Ishlatildi</button> <button class="btn sm" data-sset="'+w.id+'">= Qoldiq</button> <button class="btn sm bad" data-sdel="'+w.id+'">✕</button></td></tr>';
   }).join('')||'<tr><td colspan="4">Bo\'sh</td></tr>';
 }
-function semiMove(id,mode){
+function semiMove(id,mode,note){
   var w=S.semi.filter(function(x){return x.id==id})[0];
   var el=document.querySelector('[data-sq="'+id+'"]');var v=parseFloat(el.value);
   if(!(v>=0)||el.value===''){toast('Miqdorni kiriting');return}
+  if(mode=='out'&&v>w.qty){toast('Buncha qoldiq yo\'q');return}
+  if(!note)return askNote(esc(w.name)+': '+(mode=='in'?'+'+r2(v):(mode=='out'?'−'+r2(v):'qoldiq = '+r2(v)))+' '+esc(w.unit),'s'+id,mode,mode=='in'?['Yangi tayyorlandi']:(mode=='out'?['Ishlatildi','Buzildi']:['Kechki sanoq']),function(n){semiMove(id,mode,n)});
   w.qty0=w.qty;
   if(mode=='in')w.qty+=v;
   else if(mode=='out'){if(v>w.qty){delete w.qty0;toast('Buncha qoldiq yo\'q');return}w.qty-=v}
   else w.qty=v;
-  var was=w.qty0;delete w.qty0;w.qty=Math.round(w.qty*1000)/1000;w.last={by:curName(),t:Date.now(),date:today(),d:w.qty-was};
-  log('ombor','Yarim tayyor: '+w.name+' '+r2(was)+' → '+r2(w.qty)+' '+w.unit,{sus:mode=='set'&&w.qty<was,why:mode=='set'&&w.qty<was?['Qoldiq qo\'lda kamaytirildi']:[]});save();renderSemi();
+  var was=w.qty0;delete w.qty0;w.qty=Math.round(w.qty*1000)/1000;w.last={by:curName(),t:Date.now(),date:today(),d:w.qty-was,nt:note};
+  log('ombor','Yarim tayyor: '+w.name+' '+r2(was)+' → '+r2(w.qty)+' '+w.unit+' ('+note+')',{sus:mode=='set'&&w.qty<was,why:mode=='set'&&w.qty<was?['Qoldiq qo\'lda kamaytirildi']:[]});save();renderSemi();
 }
 var ck=null,ckPend=null;
 var MK={mol:{id:'meatId',t:'Mol go\'shti',s:'mol go\'shti'},tovuq:{id:'chickId',t:'Tovuq go\'shti',s:'tovuq go\'shti'},oyoq:{id:'legId',t:'Tovuq oyoqchasi',s:'tovuq oyoqchasi'}};
@@ -857,17 +872,22 @@ function drawCook(msg){
   var sizing=ck.mode=='list'&&!p.list;
   var dona=v>0&&!sizing?(ck.mode=='list'?Math.round(v*p.list):Math.round(v)):0;
   var lm=ck.mode=='list'&&!sizing;
-  var keys=['1','2','3','4','5','6','7','8','9',lm?'.':'del','0',lm?'del':'ok'];
-  var modes=true?'<div class="row" style="margin:8px 0 0"><button class="btn'+(sub?'':' ok')+'" data-ckop="add" style="flex:1">+ Qo\'shish</button><button class="btn'+(sub?' bad':'')+'" data-ckop="sub" style="flex:1">− Ayirish</button></div>'+(sub?'<div class="row" style="margin:8px 0 0"><button class="btn'+(ck.burn?' pri':'')+'" data-ckburn="1" style="flex:1">'+(ck.burn?'✓ ':'')+'🔥 Kuydi</button></div>':'')+'<div class="row" style="margin:8px 0"><button class="btn'+(ck.mode=='list'?' pri':'')+'" data-ckm="list" style="flex:1">List ('+(p.list?p.list+' dona':'o\'lchami yo\'q')+')</button><button class="btn'+(ck.mode=='dona'?' pri':'')+'" data-ckm="dona" style="flex:1">Dona</button></div>':'';
-  modal('<h2>'+esc(p.name)+(sub?' — qoldiqdan ayirish':' — pishirildi')+'</h2><div style="color:var(--mut)">Hozirgi qoldiq: '+have+' dona</div>'+modes+(sizing?'<div style="font-weight:800;font-size:20px;color:var(--pri)">1 listda necha dona? (bir marta kiritiladi)</div>':'')+
-    '<div style="font-size:36px;font-weight:800;text-align:center;margin:8px 0;min-height:52px;border-bottom:2px solid var(--line)">'+(ck.buf||'<span style="color:var(--mut)">0</span>')+' <small style="font-size:18px;color:var(--mut)">'+(sizing?'dona':(ck.mode=='list'?'list':'dona'))+'</small></div>'+
-    '<div style="text-align:center;min-height:26px;font-weight:700;color:'+(msg?'var(--bad)':'var(--ok)')+'">'+(msg||(dona>0?(sub?'= '+dona+' dona ayriladi':'= '+dona+' dona qo\'shiladi')+(sub?'':(function(){var x=needList(p)?'':useText(useCalc(p,ck.mode=='list'?v:0,dona));return x?'<br>'+x:''})()):''))+'</div>'+
-    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">'+keys.map(function(k){var lab=k=='del'?'⌫':(k=='ok'?'OK':k);return '<button class="btn'+(k=='ok'?' ok':'')+'" data-ckk="'+k+'">'+lab+'</button>'}).join('')+'</div>'+
-    (lm?'<div class="row" style="margin-top:8px"><button class="btn ok" data-ckk="ok" style="flex:1">OK</button><button class="btn" data-close="1">Bekor</button></div>':'<div class="row" style="margin-top:8px"><button class="btn" data-close="1" style="flex:1">Bekor</button></div>'));
+  var keys=['1','2','3','4','5','6','7','8','9',lm?'.':'C','0','del'];
+  var tg=function(on,cls,at,t){return '<button class="btn'+(on?' '+cls:'')+'" '+at+'>'+t+'</button>'};
+  var info=msg||(dona>0?(sub?'= '+dona+' dona ayriladi':'= '+dona+' dona qo\'shiladi'+(function(){var x=needList(p)?'':useText(useCalc(p,ck.mode=='list'?v:0,dona));return x?'<span>'+x+'</span>':''})()):'');
+  modal('<div class="ckw"><div class="ckh"><h2>'+esc(p.name)+(sub?' — qoldiqdan ayirish':' — pishirildi')+'</h2><span>Hozirgi qoldiq: <b>'+have+' dona</b></span></div>'+
+    '<div class="ckt">'+tg(!sub,'ok','data-ckop="add"','+ Qo\'shish')+tg(sub,'bad','data-ckop="sub"','− Ayirish')+'</div>'+
+    '<div class="ckt">'+tg(ck.mode=='list','pri','data-ckm="list"','List ('+(p.list?p.list+' dona':'o\'lchami yo\'q')+')')+tg(ck.mode=='dona','pri','data-ckm="dona"','Dona')+(sub?tg(ck.burn,'pri','data-ckburn="1"',(ck.burn?'✓ ':'')+'🔥 Kuydi'):'')+'</div>'+
+    (sizing?'<div class="ckq">1 listda necha dona? (bir marta kiritiladi)</div>':'')+
+    '<div class="ckn">'+(ck.buf||'<span style="color:var(--mut)">0</span>')+' <small>'+(sizing?'dona':(ck.mode=='list'?'list':'dona'))+'</small></div>'+
+    '<div class="cki" style="color:'+(msg?'var(--bad)':'var(--ok)')+'">'+info+'</div>'+
+    '<div class="ckk">'+keys.map(function(k){return '<button class="btn" data-ckk="'+k+'">'+(k=='del'?'⌫':k)+'</button>'}).join('')+'</div>'+
+    '<div class="cko"><button class="btn '+(sub?'bad':'ok')+'" data-ckk="ok">OK</button><button class="btn" data-close="1">Bekor</button></div></div>');
 }
 function cookKey(k){
   var p=prod(ck.id);
   if(k=='del'){ck.buf=ck.buf.slice(0,-1);return drawCook()}
+  if(k=='C'){ck.buf='';return drawCook()}
   if(k=='ok'){
     var v=parseFloat(ck.buf);
     if(!(v>0))return drawCook('Sonni kiriting');
@@ -1009,14 +1029,14 @@ function renderWh(){
     stat('Bugun boshida',r2(td.open)+un)+stat('Bugun kirdi','+'+r2(td.in)+un)+stat('Pishirishga ketdi','−'+r2(td.out)+un)+
     (td.adj?stat('Sarf / tuzatish',(td.adj>0?'+':'')+r2(td.adj)+un,'var(--bad)'):'')+'</div>'+
     (mi.qty<0?'<div style="color:var(--bad);font-weight:700;margin-bottom:8px">Omborda manfiy: kirim kiritilmagan yoki sanoq xato.</div>':'')+
-    '<div class="row"><input id="mQ_'+k+'" type="number" min="0" step="any" placeholder="Soni ('+esc(mi.unit)+')" style="width:130px;font-size:18px"><input id="mNote_'+k+'" placeholder="Izoh (kimdan, sabab...)" style="flex:1;min-width:160px">'+
+    '<div class="row"><input id="mQ_'+k+'" type="number" min="0" step="any" placeholder="Soni ('+esc(mi.unit)+')" style="width:130px;font-size:18px"><input id="mNote_'+k+'" placeholder="Izoh (majburiy): kimdan, sabab..." style="flex:1;min-width:160px">'+
     '<button class="btn ok" data-mop="kirim" data-mk="'+k+'">+ Kirim</button><button class="btn bad" data-mop="brak" data-mk="'+k+'">− Sarf</button><button class="btn" data-mop="tuzat" data-mk="'+k+'">= Sanoq natijasi</button></div></div>'}).join('')+
-    '<div style="color:var(--mut);font-size:13px">Pishirish kiritilganda go\'sht o\'zi kamayadi. «Sanoq natijasi» — omborda haqiqatda nechta qolganini yozasiz, farq o\'zi yoziladi (izoh majburiy).</div>';
+    '<div style="color:var(--mut);font-size:13px">Pishirish kiritilganda go\'sht o\'zi kamayadi. «Sanoq natijasi» — omborda haqiqatda nechta qolganini yozasiz, farq o\'zi yoziladi. Har bir amalga izoh yozish majburiy.</div>';
   var others=S.wh.filter(function(w){return !w.meat});
   $('#wBody').innerHTML=others.map(function(w){
     var lw=w.qty<=w.min,dd=whDay(w,today());
     var la=null;S.whLog.forEach(function(l){if(l.id==w.id)la=l});
-    return '<tr><td><b>'+esc(w.name)+'</b>'+(la?'<br><small style="color:var(--mut)">'+who(la)+' · '+(la.d>0?'+':'')+r2(la.d)+' · '+(la.date==today()?'':la.date+' ')+hm(la.t)+'</small>':'')+'</td><td class="r'+(lw?' low':'')+'">'+r2(w.qty)+' '+esc(w.unit)+(w.pack?' <small style="color:var(--mut)">('+r2(w.qty/w.pack)+' ta)</small>':'')+(lw?' ⚠':'')+'</td><td class="r" style="color:var(--ok)">+'+r2(dd.in)+'</td><td class="r">−'+r2(dd.out)+'</td><td><input type="number" min="0" step="any" data-wq="'+w.id+'" placeholder="'+(w.pack?'ta':'')+'" style="width:100px">'+(w.pack?' <small style="color:var(--mut)">1 ta = '+w.pack+' '+esc(w.unit)+'</small>':'')+'</td><td style="white-space:nowrap"><button class="btn sm ok" data-win="'+w.id+'">+ Kirim</button> <button class="btn sm" data-wout="'+w.id+'">− Sarf</button> <button class="btn sm bad" data-wdel="'+w.id+'">✕</button></td></tr>';
+    return '<tr><td><b>'+esc(w.name)+'</b>'+(la?'<br><small style="color:var(--mut)">'+who(la)+' · '+(la.d>0?'+':'')+r2(la.d)+' · '+(la.date==today()?'':la.date+' ')+hm(la.t)+(la.nt?' · '+esc(la.nt):'')+'</small>':'')+'</td><td class="r'+(lw?' low':'')+'">'+r2(w.qty)+' '+esc(w.unit)+(w.pack?' <small style="color:var(--mut)">('+r2(w.qty/w.pack)+' ta)</small>':'')+(lw?' ⚠':'')+'</td><td class="r" style="color:var(--ok)">+'+r2(dd.in)+'</td><td class="r">−'+r2(dd.out)+'</td><td><input type="number" min="0" step="any" data-wq="'+w.id+'" placeholder="'+(w.pack?'ta':'')+'" style="width:100px">'+(w.pack?' <small style="color:var(--mut)">1 ta = '+w.pack+' '+esc(w.unit)+'</small>':'')+'</td><td style="white-space:nowrap"><button class="btn sm ok" data-win="'+w.id+'">+ Kirim</button> <button class="btn sm" data-wout="'+w.id+'">− Sarf</button> <button class="btn sm bad" data-wdel="'+w.id+'">✕</button></td></tr>';
   }).join('')||'<tr><td colspan="6">Bo\'sh</td></tr>';
   $('#oDate').value=odate;renderSemi();
   renderOmborRep();
@@ -1037,31 +1057,43 @@ function renderOmborRep(){
     (mv.map(function(l){var bad=l.type=='brak'||l.type=='tuzat';return '<tr style="'+(bad?'color:var(--bad)':'')+'"><td>'+hm(l.t)+'</td><td>'+esc(l.name)+'</td><td>'+esc(WT[l.type]||'—')+'</td><td class="r"><b>'+(l.d>0?'+':'')+r2(l.d)+'</b> '+esc(l.unit)+'</td><td class="r">'+(l.bal==null?'—':r2(l.bal))+'</td><td style="white-space:nowrap"><b>'+who(l)+'</b></td><td>'+esc(l.note||'')+'</td></tr>'}).join('')||'<tr><td colspan="7" style="color:var(--mut)">Harakat yo\'q</td></tr>')+'</tbody></table></div>';
   $('#oRep').innerHTML=h;
 }
-function whMove(id,sign){
+var anCb=null;
+/* ombordagi har bir amal izoh bilan: maydon bo'sh bo'lsa shu oyna so'raydi */
+function askNote(title,wid,type,def,cb){
+  var l=[];S.whLog.slice().reverse().forEach(function(x){if(x.id==wid&&x.type==type&&x.nt&&l.indexOf(x.nt)<0&&l.length<4)l.push(x.nt)});
+  def.forEach(function(x){if(l.indexOf(x)<0)l.push(x)});anCb=cb;
+  modal('<h2>Izoh yozing (majburiy)</h2><p style="font-size:1.15em;margin:6px 0 10px"><b>'+title+'</b></p><input id="anNote" autocomplete="off" placeholder="Kimdan, nima uchun..." style="width:100%;padding:14px;font-size:20px">'+
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">'+l.map(function(x){return '<button class="btn" data-anchip="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>'+
+    '<div class="cko"><button class="btn ok" data-anok="1">Saqlash</button><button class="btn" data-close="1">Bekor</button></div>');
+}
+function noteGo(){var n=($('#anNote').value||'').trim();if(n.length<3)return toast('Izoh yozing (kamida 3 ta harf)');var f=anCb;anCb=null;closeModal();if(f)f(n)}
+function whMove(id,sign,note){
   var w=S.wh.filter(function(x){return x.id==id})[0];
   var el=document.querySelector('[data-wq="'+id+'"]');var v=parseFloat(el.value);
   if(!(v>0)){toast('Miqdorni kiriting');return}
   var amt=w.pack?v*w.pack:v;
   if(sign<0&&amt>w.qty){toast('Omborda buncha yo\'q');return}
-  whApply(w,sign*amt,sign>0?'kirim':'chiqim',w.pack?r2(v)+' ta × '+w.pack+' '+w.unit:'');
-  log('ombor',w.name+(sign>0?' kirimi: +':' sarfi: −')+r2(amt)+' '+w.unit);save();renderWh();
+  var ty=sign>0?'kirim':'chiqim';
+  if(!note)return askNote(esc(w.name)+': '+(sign>0?'+':'−')+r2(amt)+' '+esc(w.unit)+(sign>0?' kirim':' sarf'),id,ty,sign>0?['Bozordan','Do\'kondan']:['Xamirga','Pishirishga'],function(n){whMove(id,sign,n)});
+  whApply(w,sign*amt,ty,note+(w.pack?' · '+r2(v)+' ta × '+w.pack+' '+w.unit:''));S.whLog[S.whLog.length-1].nt=note;
+  log('ombor',w.name+(sign>0?' kirimi: +':' sarfi: −')+r2(amt)+' '+w.unit+' ('+note+')');save();renderWh();
 }
-function meatOp(kind,k){
-  var mi=whKey(k),nm=MK[k].t,raw=$('#mQ_'+k).value,v=parseFloat(raw),note=($('#mNote_'+k).value||'').trim();
+function meatOp(kind,k,nt){
+  var mi=whKey(k),nm=MK[k].t,raw=$('#mQ_'+k).value,v=parseFloat(raw),note=nt||($('#mNote_'+k).value||'').trim();
   if(raw===''||!(v>=0)){toast('Sonni kiriting');return}
   if(kind!='tuzat'&&!(v>0)){toast('Sonni kiriting');return}
+  if(kind=='tuzat'&&v===mi.qty){toast('Farq yo\'q');return}
+  if(note.length<3)return askNote(nm+': '+(kind=='kirim'?'+'+r2(v)+' '+esc(mi.unit)+' kirim':(kind=='brak'?'−'+r2(v)+' '+esc(mi.unit)+' sarf':'sanoq bo\'yicha '+r2(v)+' '+esc(mi.unit))),mi.id,kind,kind=='kirim'?['Qassobdan']:(kind=='brak'?['Buzildi','Qaytarildi']:['Kechki sanoq','Ertalabki sanoq']),function(n){meatOp(kind,k,n)});
   var before=mi.qty;
   if(kind=='kirim'){whApply(mi,v,'kirim',note);log('ombor',nm+' kirimi: +'+r2(v)+' '+mi.unit+(note?' ('+note+')':''))}
   else if(kind=='brak'){
-    if(!note){toast('Sababini izohga yozing');return}
     whApply(mi,-v,'brak',note);log('ombor',nm+' sarf (qo\'lda): −'+r2(v)+' '+mi.unit+' ('+note+')',{sus:true,why:['Qo\'lda sarf: '+r2(v)+' '+mi.unit]});
   }else{
-    if(!note){toast('Izoh yozing (masalan: kechki sanoq)');return}
     var diff=v-before;if(diff===0){toast('Farq yo\'q');return}
     whApply(mi,diff,'tuzat','Sanaldi: '+r2(v)+'. '+note);
     log('ombor',nm+' sanoqdan keyin tuzatildi: '+r2(before)+' → '+r2(v)+' '+mi.unit+' ('+note+')',{sus:diff<0,why:diff<0?['Sanoqda kamomad: '+r2(-diff)+' '+mi.unit]:[]});
   }
-  save();renderWh();toast('Saqlandi');
+  S.whLog[S.whLog.length-1].nt=note;save();renderWh();toast('Saqlandi');
 }
  
 /* ---------- HISOBOT ---------- */
@@ -1478,6 +1510,8 @@ document.addEventListener('click',function(e){
   if(d.slgo)return selGo();
   if(d.ckop){ck.op=d.ckop;ck.burn=false;return drawCook()}
   if(d.ckburn){ck.burn=!ck.burn;return drawCook()}
+  if(d.anchip){$('#anNote').value=d.anchip;return}
+  if(d.anok)return noteGo();
   if(d.subok){closeModal();return doSub()}
   if(d.exok){S.expChk=today();log('eslatma','Chiqimlar tekshirildi: '+fmt(expSum(today(),today()))+' so\'m');save();closeModal();return toast('Rahmat, saqlandi')}
   if(d.exgo){closeModal();return show('chiqim')}
