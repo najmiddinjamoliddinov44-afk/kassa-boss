@@ -211,12 +211,12 @@ h2{font-size:17px;margin:0 0 8px}
 <div id="toast" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;display:none;z-index:30;font-weight:600"></div>
  
 <style>
-#receipt{font-family:Arial,"Segoe UI",Helvetica,sans-serif;font-weight:700;font-size:16px;line-height:1.35;color:#000;background:#fff;padding:10px;border:1px solid #ccc;border-radius:6px;-webkit-text-stroke:.3px #000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#receipt{font-family:Arial,"Segoe UI",Helvetica,sans-serif;font-weight:400;font-size:16px;line-height:1.35;color:#000;background:#fff;padding:10px;border:1px solid #ccc;border-radius:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #receipt .c{text-align:center}
-#receipt .shop{font-size:24px;font-weight:900;margin-bottom:2px;-webkit-text-stroke:.45px #000}
+#receipt .shop{font-size:24px;font-weight:700;margin-bottom:2px}
 #receipt .l{display:flex;justify-content:space-between;gap:6px}
-#receipt .it{font-size:17px;font-weight:800;margin-top:3px}
-#receipt .tot{font-size:23px;font-weight:900;-webkit-text-stroke:.45px #000}
+#receipt .it{font-size:17px;font-weight:400;margin-top:3px}
+#receipt .tot{font-size:23px;font-weight:700}
 #receipt hr{border:0;border-top:2px dashed #000;margin:7px 0}
 @media print{
   html,body{height:auto!important;background:#fff!important;margin:0!important;padding:0!important}
@@ -225,7 +225,7 @@ h2{font-size:17px;margin:0 0 8px}
   #modalWrap #modal{display:block!important;box-shadow:none!important;border:0!important;background:none!important;padding:0!important;margin:0!important;max-width:none!important;width:72mm!important}
   #modal>*:not(#receipt){display:none!important}
   #receipt{position:static!important;width:72mm!important;border:0!important;padding:2mm!important;margin:0!important;color:#000!important;background:#fff!important}
-  #receipt,#receipt *{color:#000!important;text-shadow:0 0 .45px #000}
+  #receipt,#receipt *{color:#000!important}
   @page{size:80mm auto;margin:0}
 }
 @media print{body{font-size:13px}}
@@ -347,7 +347,7 @@ body.paying .kgrid>.card.sticky #cart{min-height:56px}
   .kgrid>.card.sticky #cart{flex:0 0 auto;max-height:none!important}
   #payBox{max-height:none}
 }
-#receipt .prl{align-items:flex-start;margin-top:3px;font-size:17px;font-weight:800}#receipt .prl span:first-child{min-width:0;flex:1 1 auto}#receipt .prl span:last-child{white-space:nowrap}
+#receipt .prl{align-items:flex-start;margin-top:3px;font-size:17px;font-weight:400}#receipt .prl span:first-child{min-width:0;flex:1 1 auto}#receipt .prl span:last-child{white-space:nowrap}
  
 /* v21: blok ekrani, tanlash */
 #lock{display:none;position:fixed;inset:0;z-index:60;background:var(--bg)}
