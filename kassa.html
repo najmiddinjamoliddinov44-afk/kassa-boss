@@ -397,6 +397,19 @@ body.paying .kgrid>.card.sticky #cart{min-height:56px}
   .cartline .q [data-qty]{width:54px!important;font-size:21px!important}
   #confirmBtn.paygo{font-size:19px!important}
 }
+/* ixcham chek: qog'oz tejash */
+#receipt{font-size:15px;line-height:1.2}
+#receipt hr{border-top:1px solid #000;margin:3px 0}
+#receipt .shop{font-size:18px;margin:0}
+#receipt .shp{font-size:17px}
+#receipt .tot{font-size:19px;line-height:1.15}
+#receipt .l span{white-space:nowrap}
+#receipt .ln{gap:8px;align-items:baseline}
+#receipt .ln .n{flex:1 1 auto;min-width:0;white-space:normal}
+#receipt .ln .s{min-width:54px;text-align:right}
+#receipt .prl{font-size:15px;margin-top:0}#receipt .prl span:first-child{white-space:normal}
+#receipt .c:not(.shop){font-size:13px}
+@media print{#receipt{padding:0 2mm 1mm!important;border-radius:0!important}#receipt.sm{padding-top:8mm!important}body>#modalWrap,#modalWrap #modal{border-radius:0!important;overflow:visible!important;max-height:none!important;height:auto!important}}
 </style>
 <script>
 (function(){
@@ -731,10 +744,9 @@ function doSale(parts,own){
   save();cart={};renderKassa();showReceipt(sale,true);
 }
 function receiptHtml(s){
-  var d=new Date(s.t);
-  return '<div id="receipt"><div class="c shop">'+esc(S.shop)+'</div><div class="c">Chek № '+s.id+'</div><div class="c">'+s.date+' '+hm(s.t)+'</div><hr>'+
-  s.items.map(function(i){return '<div class="it">'+esc(i.name)+'</div><div class="l"><span>'+i.qty+' × '+fmt(i.price)+'</span><span>'+fmt(i.qty*i.price)+'</span></div>'}).join('')+
-  '<hr><div class="l tot"><span>JAMI:</span><span>'+fmt(s.total)+'</span></div>'+receiptPay(s)+'<hr>'+(s.by?'<div class="c it">Kasser: '+esc(s.by)+'</div>':'')+'<div class="c">Xaridingiz uchun rahmat!</div></div>';
+  return '<div id="receipt" class="sm"><div class="l"><b class="shp">'+esc(S.shop)+'</b><b>Chek № '+s.id+'</b></div><div class="l"><span>'+(s.by?'Kasser: '+esc(s.by):'')+'</span><span>'+s.date.split('-').reverse().join('.')+' '+hm(s.t)+'</span></div><hr>'+
+  s.items.map(function(i){return '<div class="l ln"><span class="n">'+esc(i.name)+'</span><span class="q">'+i.qty+' × '+fmt(i.price)+'</span><span class="s">'+fmt(i.qty*i.price)+'</span></div>'}).join('')+
+  '<hr><div class="l tot"><span>JAMI:</span><span>'+fmt(s.total)+'</span></div>'+receiptPay(s)+'</div>';
 }
 var rpId=null,rpT=0;
 function rpLog(){
