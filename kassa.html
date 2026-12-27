@@ -64,6 +64,7 @@ h2{font-size:17px;margin:0 0 8px}
     <button data-tab="mahsulot">Mahsulotlar</button>
     <button data-tab="chiqim">Chiqimlar</button>
     <button data-tab="hisobot">Amaliyotlar tarixi</button>
+    <button data-tab="umumiy">Umumiy</button>
     <div id="wins"></div>
   </nav>
 <main>
@@ -111,7 +112,6 @@ h2{font-size:17px;margin:0 0 8px}
  
  
 <section id="t-ombor" class="tab">
-<div class="row" style="justify-content:flex-end"><button class="btn bad" id="closeDay">Kunni yopish</button></div>
 <div class="card" id="meatCard"></div>
 <div class="card" style="margin-top:12px">
   <h2>Boshqa xomashyo</h2>
@@ -143,6 +143,11 @@ h2{font-size:17px;margin:0 0 8px}
     <tbody id="sBody"></tbody>
   </table></div>
 </div>
+</section>
+ 
+<section id="t-umumiy" class="tab">
+<div class="umh"><label>Sana: <input type="date" id="umDate"></label><span id="umAt"></span><button class="btn" id="umNow">Bugunga qaytish</button><button class="btn bad" id="closeDay">🔒 Kunni yopish</button></div>
+<div id="umBox"></div>
 </section>
  
 <section id="t-hisobot" class="tab">
@@ -197,7 +202,7 @@ h2{font-size:17px;margin:0 0 8px}
     <button class="btn pri" id="pAdd">Qo'shish</button>
   </div>
   <div style="overflow-x:auto"><table>
-    <thead><tr><th>Nomi</th><th>Bo'lim</th><th>Narx</th><th>Listda dona</th><th>Go'sht sarfi</th><th>Ertaga o'tadi</th><th></th></tr></thead>
+    <thead><tr><th>Nomi</th><th>Bo'lim</th><th>Narx</th><th>1 go'shtga nechta</th><th>Go'sht sarfi</th><th>Ertaga o'tadi</th><th></th></tr></thead>
     <tbody id="pBody"></tbody>
   </table></div>
 </div>
@@ -385,6 +390,7 @@ body.paying .kgrid>.card.sticky #cart{min-height:56px}
 @media(min-width:861px) and (max-width:1150px){
   main{padding:8px 10px}
   nav button{padding:9px 11px!important;font-size:19px!important}#nav{gap:5px}
+  #nav [data-tab=hisobot]{white-space:normal;width:112px;font-size:16px!important;line-height:1.05;padding:4px 6px!important}
   .kgrid{grid-template-columns:minmax(0,1fr) 318px!important;gap:10px}
   .kgrid>.card.sticky{padding:14px;border-radius:36px}
   .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
@@ -428,7 +434,6 @@ input:read-only:focus,textarea:read-only:focus{outline:3px solid var(--pri);outl
 .ckw{display:flex;flex-direction:column;gap:8px}
 .ckh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.ckh h2{margin:0}.ckh span{color:var(--mut)}
 .ckt{display:flex;gap:8px}.ckt .btn{flex:1;min-width:0;height:clamp(42px,7.2vh,60px);padding:0 6px;font-size:19px}
-.ckq{font-weight:800;font-size:18px;color:var(--pri);text-align:center}
 .ckn{font-size:34px;line-height:1.1;font-weight:800;text-align:center;border-bottom:2px solid var(--line)}.ckn small{font-size:18px;color:var(--mut)}
 .cki{text-align:center;font-weight:700;line-height:1.2;min-height:40px;display:flex;flex-direction:column;justify-content:center}
 .cki br{display:none}
@@ -466,6 +471,25 @@ body.paying .kgrid>.card.sticky h2{white-space:nowrap}
 .pyg.multi .pyi:not(.cash)>button.btn{height:40px;padding:0 10px!important}.pyg.multi .pyi.cash>button.btn{height:48px}
 .pyg.multi .row{margin:4px 0 0!important}.pyg.multi input{height:42px;padding:0 14px}.pyg.multi .row .btn{height:42px;padding:0 12px!important}
 body.paying .kgrid>.card.sticky #cart{min-height:62px}
+/* Umumiy bo'limi */
+.umh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}#umAt{flex:1;min-width:120px;color:var(--mut);font-size:16px}
+#closeDay{padding:14px 28px;font-size:22px}html[data-boss] #closeDay{display:none!important}
+.umg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.umg button i{font-style:normal;font-weight:800;font-size:22px;color:var(--pri)}.umg button.on i{color:#fff}
+.umt{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}.umt h2{margin:0;font-size:22px}
+.lfb{border:2px dashed var(--line);border-radius:26px;padding:12px;margin-bottom:10px}.lfh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.lfh small{color:var(--mut);font-size:15px}
+.lfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.lfg .btn{padding:12px 10px;font-size:18px;min-height:54px}
+.lfr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:17px}
+.umg button{padding:12px 12px;border:3px solid var(--line);border-radius:26px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.umg button span{font-size:18px;font-weight:700;line-height:1.15}.umg button b{font-size:27px;font-weight:800;line-height:1.1;white-space:nowrap}.umg button small{font-size:15px;color:var(--mut);font-weight:600;white-space:nowrap}
+.umg button.on{background:var(--pri);border-color:var(--pri);color:#fff}.umg button.on small{color:#fff}
+.umg button.neg:not(.on) b{color:var(--bad)}
+.umf{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;font-size:17px}.umf b{font-size:20px}
+#umBox td,#umBox th{padding-top:9px;padding-bottom:9px}
+@media(max-width:760px){.umg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* naqd pul emas: katta tugmalar */
+.neg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.neg2 .btn{min-height:170px;font-size:36px;font-weight:800;border-radius:36px;border:3px solid var(--line)}
+.neb{width:100%;min-height:92px;font-size:28px;font-weight:800;border-radius:30px;margin-top:14px}
 /* bir nechta mijoz: savdo oynalari */
 #wins{display:flex;gap:5px;margin-left:auto;flex:0 0 auto;align-items:stretch}
 #wins button{flex:1 1 0;min-width:0;height:48px;padding:2px 4px!important;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-weight:700;font-size:16px!important;line-height:1.1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
@@ -506,7 +530,7 @@ var S;
 try{var raw=BOSS?null:localStorage.getItem(KEY);S=raw?JSON.parse(raw):seed()}catch(e){S=seed()}
 function hash(s){var h1=0xdeadbeef,h2=0x41c6ce57,ch;s='k$'+s;for(var i=0;i<s.length;i++){ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return String(4294967296*(2097151&h2)+(h1>>>0))}
 function resetCore(first){
-  S.sales=[];S.nsale=1;S.cook=[];S.closes=[];S.whLog=[];S.meatOpen={};S.mu={};
+  S.sales=[];S.nsale=1;S.cook=[];S.closes=[];S.left=[];S.whLog=[];S.meatOpen={};S.mu={};
   Object.keys(S.stock).forEach(function(k){S.stock[k]=0});
   S.products.forEach(function(p){S.stock[p.id]=0});
   S.wh.forEach(function(w){w.qty=0});
@@ -516,6 +540,7 @@ function resetCore(first){
   log('tizim','Barcha ma\'lumotlar nolga tushirildi (savdo, qoldiq, ombor, tarix). Mahsulotlar va narxlar saqlandi',{sus:!first,why:first?[]:['Hamma ma\'lumot tozalandi']});
 }
 function ensure(){
+  if(!S.left)S.left=[];
   S.allowNeg=false;
   if(!S.semi){S.semi=semiSeed();S.sn=7}
   if(!S.audit){S.audit=[];S.aid=1}
@@ -629,7 +654,7 @@ try{var cc=JSON.parse(localStorage.getItem('kassa_cloud')||'null');if(cc&&cc.url
   try{CLOUD.pw=decodeURIComponent(m[1])}catch(e){return}
   try{localStorage.setItem('kassa_cloud',JSON.stringify(CLOUD))}catch(e){}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
-var APPV='20261225133734';
+var APPV='20261227122205';
 var cl={dirty:false,last:0,err:'',busy:false,timer:0,net:true,seen:0};
 function cloudPaint(){var el=document.getElementById('cloud');if(!el||BOSS)return;
   if(!CLOUD.pw){el.textContent='☁ ulanmagan — bosing';el.style.color='var(--warn)';return}
@@ -823,21 +848,18 @@ function cartTotal(){
   var tot=0;ids.forEach(function(id){tot+=prod(id).price*cart[id]});return tot;
 }
 var cfSel={},cfVal={},cfTot=0,cfNE=null,neTmp=null,payMode=false;
-var NEV=['QR kod','Click','O\'zimizniki'];
+var NEV=['QR kod','Click'];
 function cfName(k){return k=='Naqd pul emas'?(cfNE?cfNE.v:k):k}
 function checkout(){
   var tot=cartTotal();if(!tot)return;
   cfTot=tot;cfSel={};cfVal={};cfNE=null;drawConfirm();
 }
 function drawNE(){
-  var own=neTmp.v=="O'zimizniki";
-  modal('<h2>Naqd pul emas — turini tanlang</h2><div style="font-size:14px;color:var(--mut);margin-bottom:8px">Summa: '+fmt(cfTot)+'</div>'+
-    NEV.map(function(v){var on=neTmp.v==v;return '<button class="btn" data-nev="'+v.replace(/"/g,'')+'" style="width:100%;margin-bottom:8px;border:3px solid '+(on?'var(--pri)':'var(--line)')+';background:'+(on?'var(--pri)':'var(--card)')+';color:'+(on?'#fff':'var(--ink)')+'">'+(on?'✓ ':'')+v+'</button>'}).join('')+
-    (own?'<div style="margin:6px 0 4px;font-weight:700">Kimga (majburiy):</div><input id="neWho" placeholder="Masalan: Aziz aka, masjid..." value="'+esc(neTmp.who||'')+'" style="width:100%"><div style="margin:10px 0 4px;font-weight:700">Sabab (majburiy):</div><input id="neReason" placeholder="Masalan: ehson, xodimlar uchun, sovg\'a..." value="'+esc(neTmp.reason||'')+'" style="width:100%">'+
-      '<div class="row" style="margin-top:12px"><button class="btn ok" data-neok="1" style="flex:1">Tasdiqlash</button><button class="btn" data-neback="1">Orqaga</button></div>':
-      '<div class="row" style="margin-top:8px"><button class="btn" data-neback="1" style="flex:1">Orqaga</button></div>'),true);
+  modal('<h2>Naqd pul emas — turini tanlang</h2><div style="font-size:18px;margin-bottom:12px">Summa: <b>'+fmt(cfTot)+'</b></div><div class="neg2">'+
+    NEV.map(function(v){var on=neTmp.v==v;return '<button class="btn" data-nev="'+v+'"'+(on?' style="background:var(--pri);border-color:var(--pri);color:#fff"':'')+'>'+(on?'✓ ':'')+v+'</button>'}).join('')+
+    '</div><button class="btn neb" data-neback="1">← Orqaga</button>',true);
 }
-function neDone(){cfNE={v:neTmp.v,reason:neTmp.reason||'',who:neTmp.who||''};cfSel['Naqd pul emas']=true;drawConfirm()}
+function neDone(){cfNE={v:neTmp.v};cfSel['Naqd pul emas']=true;drawConfirm()}
 function cfParts(){
   var ks=PAYS.filter(function(k){return cfSel[k]}),o={},sum=0;
   if(ks.length==1){o[cfName(ks[0])]=cfTot;sum=cfTot}
@@ -854,7 +876,7 @@ function drawConfirm(){
   var multi=PAYS.filter(function(k){return cfSel[k]}).length>1;
   $('#payBox').innerHTML='<div id="cfInfo"></div><div class="pyg'+(multi?' multi':'')+'">'+
     ['Naqd pul emas','Karta','Naqd pul'].map(function(k){var on=cfSel[k];return '<div class="pyi'+(k=='Naqd pul'?' cash':'')+'"><button class="btn" data-cft="'+k+'" style="width:100%;border:3px solid '+(on?'var(--pri)':'var(--line)')+';background:'+(on?'var(--pri)':'var(--card)')+';color:'+(on?'#fff':'var(--ink)')+'">'+(on?'✓ ':'')+(k=='Naqd pul emas'&&cfNE?(multi?k+' · ':'')+cfNE.v:k)+'</button>'+
-      (multi&&on&&k=='Naqd pul emas'?'<div class="pyn">'+(cfNE&&cfNE.reason?'<span>'+esc(ownText(cfNE))+'</span>':'')+'<button class="btn sm" data-neclear="1">Bekor qilish</button></div>':'')+(on&&multi?'<div class="row" style="margin:6px 0 0"><input type="number" min="0" data-cf="'+k+'" value="'+(cfVal[k]||'')+'" placeholder="Summa" style="flex:1;min-width:0"><button class="btn sm" data-cfrest="'+k+'">Qolgani</button></div>':'')+'</div>'}).join('')+(!multi&&cfSel['Naqd pul emas']?'<div class="pyn">'+(cfNE&&cfNE.reason?'<span>'+esc(ownText(cfNE))+'</span>':'')+'<button class="btn sm" data-neclear="1">Bekor qilish</button></div>':'')+'</div>';
+      (multi&&on&&k=='Naqd pul emas'?'<div class="pyn">'+'<button class="btn sm" data-neclear="1">Bekor qilish</button></div>':'')+(on&&multi?'<div class="row" style="margin:6px 0 0"><input type="number" min="0" data-cf="'+k+'" value="'+(cfVal[k]||'')+'" placeholder="Summa" style="flex:1;min-width:0"><button class="btn sm" data-cfrest="'+k+'">Qolgani</button></div>':'')+'</div>'}).join('')+(!multi&&cfSel['Naqd pul emas']?'<div class="pyn">'+'<button class="btn sm" data-neclear="1">Bekor qilish</button></div>':'')+'</div>';
   cfInfo();var pb=$('#payBox');pb.scrollTop=pb.scrollHeight;
   $('#cfInfo').style.display=multi||$('#confirmBtn').disabled&&PAYS.some(function(k){return cfSel[k]})?'block':'none';
   var ct=$('#cart'),m=$('#payMore');if(m){var cb=ct.getBoundingClientRect().bottom+3,hid=[].filter.call(ct.children,function(e){return e.getBoundingClientRect().bottom>cb}).length;m.textContent=hid?'↓ yana '+hid+' ta':''}
@@ -949,7 +971,7 @@ function semiMove(id,mode,note){
 var ck=null,ckPend=null;
 var MK={mol:{id:'meatId',t:'Mol go\'shti',s:'mol go\'shti'},tovuq:{id:'chickId',t:'Tovuq go\'shti',s:'tovuq go\'shti'},oyoq:{id:'legId',t:'Tovuq oyoqchasi',s:'tovuq oyoqchasi'}};
 function whKey(k){return S.wh.filter(function(w){return w.id==S[MK[k].id]})[0]}
-/* k: list = 1 listga 1 ta; batch = har `per` donaga (ortgani keyingisiga o'tadi); entry = har kiritishga; each = har donaga */
+/* k: list = har p.list donaga 1 ta; batch = har `per` donaga (ortgani keyingisiga o'tadi); entry = har kiritishga; each = har donaga */
 function usesOf(p){return p.use||(p.meat?[{w:'mol',k:'list'}]:[])}
 function needList(p){return !p.list&&usesOf(p).some(function(u){return u.k=='list'})}
 /* Go'sht hisobi. Har bir listdan (birlikdan) ortgan qaylaga yana EXTRA tagacha somsa chiqadi, unga go'sht ayrilmaydi:
@@ -972,21 +994,18 @@ function muGet(p,u,key,per){
   if(open>0){c=Math.ceil(open/per-1e-9);U+=c;N+=c*per-open}
   return {d:today(),U:U,N:N,X:0};
 }
-function useCalc(p,lists,dona){
+function useCalc(p,dona){
   return usesOf(p).map(function(u){
     var a=u.a||1,key=mKey(p,u);
     if(u.k=='each')return {w:u.w,q:dona*a,key:key,ex:0};
     var per=u.k=='list'?p.list:u.per;if(!per)return {w:u.w,q:0,key:key,ex:0};
     var st=muGet(p,u,key,per),U0=st.U,ex=0;
     if(u.k=='entry'){
-      if(lists>0)st.U+=Math.ceil(lists);
-      else{
-        var k=Math.floor(dona/per+1e-9),r=dona-k*per;st.U+=k;
-        if(r>0){if(r<=EXTRA*st.U-st.X){ex=r;st.X+=r}else st.U++}
-      }
+      var k=Math.floor(dona/per+1e-9),r=dona-k*per;st.U+=k;
+      if(r>0){if(r<=EXTRA*st.U-st.X){ex=r;st.X+=r}else st.U++}
     }else{
-      st.N+=dona;st.U=u.k=='list'&&lists>0?st.U+lists:Math.max(st.U,need(st.N,per));
-      var f=Math.floor(st.N/per+1e-9);if(!(lists>0)&&st.U==f)ex=Math.min(dona,st.N-f*per);
+      st.N+=dona;st.U=Math.max(st.U,need(st.N,per));
+      var f=Math.floor(st.N/per+1e-9);if(st.U==f)ex=Math.min(dona,st.N-f*per);
     }
     return {w:u.w,q:Math.round((st.U-U0)*a*1000)/1000,key:key,st:st,ex:ex};
   });
@@ -998,60 +1017,55 @@ function useText(us){
   else if(!t&&mt.length)t='go\'sht ayrilmaydi (oldin ayrilgan)';
   return t;
 }
-function ruleText(p){var x=usesOf(p).some(function(u){return u.k!='each'});return usesOf(p).map(function(u){var a=u.a||1;return MK[u.w].s+': '+(u.k=='each'?'har donaga '+a:(u.k=='list'?'1 listga '+a:(u.k=='entry'?'har kiritishga (30 tagacha) '+a:'har '+u.per+' taga '+a)))}).join('; ')+(x?' (+'+EXTRA+' tagacha ortiqcha qayla)':'')}
-function openCook(id){var p=prod(id);ck={id:id,mode:p.list?'list':'dona',buf:'',op:'add',burn:false};drawCook()}
+function ruleText(p){var x=usesOf(p).some(function(u){return u.k!='each'});return usesOf(p).map(function(u){var a=u.a||1;return MK[u.w].s+': '+(u.k=='each'?'har donaga '+a:(u.k=='list'?'har '+(p.list||'?')+' taga '+a:(u.k=='entry'?'har kiritishga (30 tagacha) '+a:'har '+u.per+' taga '+a)))}).join('; ')+(x?' (+'+EXTRA+' tagacha ortiqcha qayla)':'')}
+function openCook(id){var p=prod(id);ck={id:id,buf:'',op:'add',burn:false};drawCook()}
 function drawCook(msg){
   var p=prod(ck.id),v=parseFloat(ck.buf),have=S.stock[p.id]||0,sub=ck.op=='sub';
-  var sizing=ck.mode=='list'&&!p.list;
-  var dona=v>0&&!sizing?(ck.mode=='list'?Math.round(v*p.list):Math.round(v)):0;
-  var lm=ck.mode=='list'&&!sizing;
-  var keys=['1','2','3','4','5','6','7','8','9',lm?'.':'C','0','del'];
+  var dona=v>0?Math.round(v):0;
+  var keys=['1','2','3','4','5','6','7','8','9','C','0','del'];
   var tg=function(on,cls,at,t){return '<button class="btn'+(on?' '+cls:'')+'" '+at+'>'+t+'</button>'};
-  var info=msg||(dona>0?(sub?'= '+dona+' dona ayriladi':'= '+dona+' dona qo\'shiladi'+(function(){var x=needList(p)?'':useText(useCalc(p,ck.mode=='list'?v:0,dona));return x?'<span>'+x+'</span>':''})()):'');
-  modal('<div class="ckw"><div class="ckh"><h2>'+esc(p.name)+(sub?' — qoldiqdan ayirish':' — pishirildi')+'</h2><span>Hozirgi qoldiq: <b>'+have+' dona</b></span></div>'+
-    '<div class="ckt">'+tg(!sub,'ok','data-ckop="add"','+ Qo\'shish')+tg(sub,'bad','data-ckop="sub"','− Ayirish')+'</div>'+
-    '<div class="ckt">'+tg(ck.mode=='list','pri','data-ckm="list"','List ('+(p.list?p.list+' dona':'o\'lchami yo\'q')+')')+tg(ck.mode=='dona','pri','data-ckm="dona"','Dona')+(sub?tg(ck.burn,'pri','data-ckburn="1"',(ck.burn?'✓ ':'')+'🔥 Kuydi'):'')+'</div>'+
-    (sizing?'<div class="ckq">1 listda necha dona? (bir marta kiritiladi)</div>':'')+
-    '<div class="ckn">'+(ck.buf||'<span style="color:var(--mut)">0</span>')+' <small>'+(sizing?'dona':(ck.mode=='list'?'list':'dona'))+'</small></div>'+
+  var info=msg||(dona>0?(sub?'= '+dona+' dona ayriladi':'= '+dona+' dona qo\'shiladi'+(function(){var x=needList(p)?'':useText(useCalc(p,dona));return ck.left?'<span>ombordan hech narsa ayrilmaydi</span>':(x?'<span>'+x+'</span>':'')})()):'');
+  modal('<div class="ckw"><div class="ckh"><h2>'+esc(p.name)+(ck.left?' — kechadan qolgan':(sub?' — qoldiqdan ayirish':' — pishirildi'))+'</h2><span>Hozirgi qoldiq: <b>'+have+' dona</b></span></div>'+
+    (ck.left?'':'<div class="ckt">'+tg(!sub,'ok','data-ckop="add"','+ Qo\'shish')+tg(sub,'bad','data-ckop="sub"','− Ayirish')+'</div>')+
+    (sub?'<div class="ckt">'+tg(ck.burn,'pri','data-ckburn="1"',(ck.burn?'✓ ':'')+'🔥 Kuydi')+'</div>':'')+
+    '<div class="ckn">'+(ck.buf||'<span style="color:var(--mut)">0</span>')+' <small>dona</small></div>'+
     '<div class="cki" style="color:'+(msg?'var(--bad)':'var(--ok)')+'">'+info+'</div>'+
     '<div class="ckk">'+keys.map(function(k){return '<button class="btn" data-ckk="'+k+'">'+(k=='del'?'⌫':k)+'</button>'}).join('')+'</div>'+
     '<div class="cko"><button class="btn '+(sub?'bad':'ok')+'" data-ckk="ok">OK</button><button class="btn" data-close="1">Bekor</button></div></div>');
 }
 function cookKey(k){
   var p=prod(ck.id);
+  if(ck.pre&&k!='ok'){ck.pre=false;if(k!='del')ck.buf=''}
   if(k=='del'){ck.buf=ck.buf.slice(0,-1);return drawCook()}
   if(k=='C'){ck.buf='';return drawCook()}
   if(k=='ok'){
     var v=parseFloat(ck.buf);
     if(!(v>0))return drawCook('Sonni kiriting');
-    if(ck.mode=='list'&&!p.list){var sz=Math.round(v);if(sz<1)return drawCook('Son kiriting');p.list=sz;log('mahsulot',p.name+': listda '+sz+' dona');save();ck.buf='';return drawCook()}
-    if(ck.op=='sub')return subAsk(p,ck.mode=='list'?Math.round(v*p.list):Math.round(v));
-    if(needList(p))return drawCook('«Listda dona» belgilanmagan (Mahsulotlar)');
-    var dona=ck.mode=='list'?Math.round(v*p.list):Math.round(v);
-    if(!(dona>0))return drawCook('Son juda kichik');
-    ckPend={id:ck.id,lists:ck.mode=='list'?v:0,dona:dona};
-    modal('<h2>Ishonchingiz komilmi?</h2><p style="font-size:1.1em"><b>'+esc(p.name)+'</b>: '+(ckPend.lists?r2(v)+' list = ':'')+'<b>'+dona+' dona</b> qoldiqqa qo\'shiladi.</p>'+
-      (usesOf(p).length?'<p>Ombordan: <b>'+(useText(useCalc(p,ckPend.lists,dona))||'ayrilmaydi')+'</b></p>':'')+
+    var dona=Math.round(v);if(ck.op=='sub')return subAsk(p,dona);
+    if(ck.left)return leftAsk(p,dona);
+    if(needList(p))return drawCook('Avval Mahsulotlar bo\'limida «1 go\'shtga nechta» ni yozing');
+    ckPend={id:ck.id,dona:dona};
+    modal('<h2>Ishonchingiz komilmi?</h2><p style="font-size:1.1em"><b>'+esc(p.name)+'</b>: <b>'+dona+' dona</b> qoldiqqa qo\'shiladi.</p>'+
+      (usesOf(p).length?'<p>Ombordan: <b>'+(useText(useCalc(p,dona))||'ayrilmaydi')+'</b></p>':'')+
       '<div class="row" style="margin-top:14px"><button class="btn ok" data-cookok="1" style="flex:1">Ha, saqlash</button><button class="btn" data-close="1">Yo\'q</button></div>');
     return;
   }
-  if(k=='.'&&ck.buf.indexOf('.')>=0)return;
-  if(ck.buf.length<6)ck.buf+=k;
+  if(ck.buf.length<4)ck.buf+=k;
   drawCook();
 }
 function doSaveCook(){
   if(!ckPend)return;
-  var p=prod(ckPend.id),lists=ckPend.lists,dona=ckPend.dona;
+  var p=prod(ckPend.id),dona=ckPend.dona;
   S.stock[p.id]=(S.stock[p.id]||0)+dona;
-  var us=useCalc(p,lists,dona),why=[],txt=useText(us),beef=0;S.mu=S.mu||{};
+  var us=useCalc(p,dona),why=[],txt=useText(us),beef=0;S.mu=S.mu||{};
   us.forEach(function(u){
     if(u.st)S.mu[u.key]=u.st;if(u.w=='mol')beef+=u.q;
     var w=whKey(u.w);if(!(u.q>0&&w))return;
     whApply(w,-u.q,'sarf','Pishirildi: '+p.name+' '+dona+' dona');
     if(w.qty<0)why.push('Omborda '+MK[u.w].s+' yetishmadi (qoldiq '+r2(w.qty)+' '+w.unit+')');
   });
-  S.cook.push({by:curName(),price:p.price,t:Date.now(),date:today(),pid:p.id,name:p.name,lists:lists,dona:dona,meat:beef,use:us.map(function(u){return {w:u.w,q:u.q,ex:u.ex||0}})});
-  log('pishirildi',p.name+' +'+dona+' dona'+(lists?' ('+r2(lists)+' list)':'')+' · '+fmt(p.price)+' so\'mdan = '+fmt(p.price*dona)+' so\'m'+(txt?' · '+txt:''),{sus:why.length>0,why:why});
+  S.cook.push({by:curName(),price:p.price,t:Date.now(),date:today(),pid:p.id,name:p.name,lists:0,dona:dona,meat:beef,use:us.map(function(u){return {w:u.w,q:u.q,ex:u.ex||0}})});
+  log('pishirildi',p.name+' +'+dona+' dona · '+fmt(p.price)+' so\'mdan = '+fmt(p.price*dona)+' so\'m'+(txt?' · '+txt:''),{sus:why.length>0,why:why});
   ckPend=null;save();renderKassa();toast(p.name+' +'+dona+' dona'+(txt?', '+txt:''));
   if(why.length)setTimeout(function(){toast('Diqqat: '+why[0])},2300);
 }
@@ -1074,6 +1088,10 @@ function backCalc(p,n){
     return {w:u.w,q:Math.round(q*a*1000)/1000,key:key,st:st};
   });
 }
+function backFor(p,n){
+  if(S.left.some(function(x){return x.pid==p.id&&x.date==today()}))n=Math.min(n,cookNet(today()).reduce(function(a,c){return a+(c.pid==p.id?c.dona:0)},0));
+  return n>0?backCalc(p,n):[];
+}
 function backText(us){return us.filter(function(u){return u.q>0}).map(function(u){return MK[u.w].s+' +'+r2(u.q)}).join(' · ')}
 function subAsk(p,n){
   var have=S.stock[p.id]||0;
@@ -1081,7 +1099,7 @@ function subAsk(p,n){
   var rs=(cart[p.id]||0)+held(p.id);
   if(n>have-rs)return drawCook(rs?'Kassada '+rs+' dona band (chek yopilmagan). Ko\'pi bilan '+Math.max(0,have-rs):'Qoldiq faqat '+have+' dona');
   ckPend={id:p.id,dona:n,sub:true,burn:ck.burn};
-  var bt=ck.burn?'':backText(backCalc(p,n));
+  var bt=ck.burn?'':backText(backFor(p,n));
   modal('<h2>Aniq ayirasizmi?</h2><p style="font-size:1.1em"><b>'+esc(p.name)+'</b>: <b>'+n+' dona</b> qoldiqdan ayriladi.'+(ck.burn?'<br>Sabab: <b>🔥 Kuydi</b>':'')+'</p>'+(bt?'<p>Omborga qaytadi: <b>'+bt+'</b></p>':'')+
     '<div class="row" style="margin-top:14px"><button class="btn bad" data-subok="1" style="flex:1">Ha, ayirish</button><button class="btn" data-close="1">Bekor</button></div>');
 }
@@ -1092,21 +1110,27 @@ function doSub(){
   S.stock[p.id]-=n;var txt='',val=p.price*n;
   if(burn)S.waste.push({t:Date.now(),date:today(),pid:p.id,name:p.name,qty:n,price:p.price,by:curName()});
   else{
-    var us=backCalc(p,n);txt=backText(us);S.mu=S.mu||{};
+    var us=backFor(p,n);txt=backText(us);S.mu=S.mu||{};
     us.forEach(function(u){if(u.st)S.mu[u.key]=u.st;if(u.rec)u.rec.rx=1;var w=whKey(u.w);if(u.q>0&&w)whApply(w,u.q,'sarf','Qaytdi: '+p.name+' '+n+' dona')});
     var av=cookNet(today()).reduce(function(a,c){return a+(c.pid==p.id?c.dona:0)},0),m=Math.min(av,n);
     if(m>0)S.cook.push({corr:true,t:Date.now(),date:today(),pid:p.id,name:p.name,lists:0,dona:-m,use:us.map(function(u){return {w:u.w,q:-u.q}})});
   }
-  log('ayirildi',p.name+' −'+n+' dona qoldiqdan ayirildi ('+(burn?'sabab: kuydi':'sababsiz')+', qiymati '+fmt(val)+' so\'m)'+(txt?' · omborga qaytdi: '+txt:''),{sus:true,why:[(burn?'Kuydi deb ayirildi: ':'Qoldiqdan sababsiz ayirildi: ')+n+' dona, '+fmt(val)+' so\'m'],data:{pid:p.id,name:p.name,n:n,burn:!!burn}});
+  log('ayirildi',p.name+' −'+n+' dona qoldiqdan ayirildi ('+(burn?'sabab: kuydi':'sababsiz')+', qiymati '+fmt(val)+' so\'m)'+(txt?' · omborga qaytdi: '+txt:''),{sus:true,why:[(burn?'Kuydi deb ayirildi: ':'Qoldiqdan sababsiz ayirildi: ')+n+' dona, '+fmt(val)+' so\'m'],data:{pid:p.id,name:p.name,n:n,burn:!!burn,price:p.price}});
   save();renderKassa();toast(p.name+' −'+n+' dona'+(txt?', '+txt:''));
 }
 function cookPrice(c){if(c.price!=null)return c.price;var p=prod(c.pid);return p?p.price:0}
 function repCook(f,t){
-  var l=[];S.cook.forEach(function(c){if(c.date>=f&&c.date<=t&&l.indexOf(c.date)<0)l.push(c.date)});
-  var o=[];l.forEach(function(d){o=o.concat(cookNet(d))});o.sort(function(a,b){return b.t-a.t});
+  var o=cookAll(f,t).sort(function(a,b){return b.t-a.t});
   var q=0,v=0;o.forEach(function(c){q+=c.dona;v+=c.dona*c.price});
   return '<h2 style="margin-top:12px">Qo\'shilgan mahsulotlar'+(o.length?': '+q+' dona · '+fmt(v)+' so\'m':'')+'</h2>'+(o.length?'<div style="overflow-x:auto"><table><thead><tr><th>Sana, vaqt</th><th>Kim qo\'shdi</th><th>Mahsulot</th><th class="r">Soni</th><th class="r">Narxi</th><th class="r">Summa</th></tr></thead><tbody>'+
-    o.map(function(c){return '<tr><td style="white-space:nowrap">'+c.date+' <b>'+hm(c.t)+'</b></td><td>'+(c.by?'👤 '+esc(c.by):'—')+'</td><td><b>'+esc(c.name)+'</b></td><td class="r"><b>'+r2(c.dona)+'</b>'+(c.lists?' <small style="color:var(--mut)">('+r2(c.lists)+' list)</small>':'')+'</td><td class="r">'+fmt(c.price)+'</td><td class="r"><b>'+fmt(c.dona*c.price)+'</b></td></tr>'}).join('')+'</tbody></table></div>':'<div style="color:var(--mut)">Yo\'q</div>');
+    o.map(function(c){return '<tr><td style="white-space:nowrap">'+c.date+' <b>'+hm(c.t)+'</b></td><td>'+(c.by?'👤 '+esc(c.by):'—')+'</td><td><b>'+esc(c.name)+'</b></td><td class="r"><b>'+r2(c.dona)+'</b></td><td class="r">'+fmt(c.price)+'</td><td class="r"><b>'+fmt(c.dona*c.price)+'</b></td></tr>'}).join('')+'</tbody></table></div>':'<div style="color:var(--mut)">Yo\'q</div>');
+}
+/* qo'shilganlarning asl soni */
+function cookAll(f,t){return S.cook.filter(function(c){return c.date>=f&&c.date<=t&&!c.corr}).map(function(c){return {t:c.t,date:c.date,by:c.by||'',price:cookPrice(c),pid:c.pid,name:c.name,dona:c.dona,lists:c.lists||0}})}
+function leftIn(f,t){return S.left.filter(function(x){return x.date>=f&&x.date<=t})}
+function repLeft(f,t){
+  var l=leftIn(f,t);if(!l.length)return '';var q=0,v=0;l.forEach(function(x){q+=x.dona;v+=x.dona*x.price});
+  return '<h2 style="margin-top:12px">↩ Kechadan qolgan deb qo\'shilgan: '+r2(q)+' dona ('+fmt(v)+' so\'m)</h2>'+l.slice().reverse().map(function(x){return '<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>'+(f==t?'':x.date+' ')+hm(x.t)+'</b> · '+(x.by?'👤 '+esc(x.by)+' · ':'')+'<b>'+esc(x.name)+'</b> · <b>+'+r2(x.dona)+' dona</b></div>'}).join('');
 }
 /* kun davomida pishirilganlar, ayirilganlari chiqarib tashlangan holda */
 function cookNet(d){
@@ -1120,7 +1144,7 @@ function cookNet(d){
 /* qaysi kun yopilyapti: bugun hali savdo ham, qo'shish ham bo'lmagan bo'lsa (yarim tundan keyin yoki ertalab) oxirgi ish kuni */
 function closeFor(){
   var d=today(),l='',on=function(x){return x.date==d};
-  if(S.sales.some(on)||S.cook.some(on)||S.closes.some(on))return d;
+  if(S.sales.some(on)||S.cook.some(on)||S.left.some(on)||S.closes.some(on))return d;
   S.sales.concat(S.cook).forEach(function(x){if(x.date<d&&x.date>l)l=x.date});
   return l&&!S.closes.some(function(c){return c.date==l})?l:d;
 }
@@ -1140,7 +1164,7 @@ function doClose(){
   var kept=S.semi.filter(function(w){return w.qty>0}).map(function(w){return {name:w.name,qty:w.qty,unit:w.unit,semi:true}}).concat(S.products.filter(function(p){return !p.inf&&p.keep&&(S.stock[p.id]||0)>0}).map(function(p){return {id:p.id,cat:p.cat,name:p.name,qty:S.stock[p.id],unit:'dona',price:p.price}}));
   S.closes.push({date:cd,t:Date.now(),by:curName(),wo:wo,kept:kept});
   var wv=wo.reduce(function(a,x){return a+x.qty*(x.price||0)},0);log('kun','Kun yopildi'+(cd==today()?'':' ('+cd+' uchun)')+'. Hisobdan chiqarildi: '+(wo.map(function(x){return x.name+' '+x.qty}).join(', ')||'yo\'q')+(wv?' = '+fmt(wv)+' so\'m':''),{sus:wo.length>0,why:wo.length?['Kun yopilganda sotilmagan mahsulot nolga tushdi: '+fmt(wv)+' so\'m. Haqiqatda qolganini tekshiring']:[]});
-  save();closeModal();renderKassa();renderSemi();var bf=dlBackup();toast('Kun yopildi. Qoldiq '+cd+' sanasida saqlandi'+(bf?'. Zaxira fayl: '+bf:''));
+  save();closeModal();renderKassa();renderSemi();if(tab=='umumiy')renderUm();var bf=dlBackup();toast('Kun yopildi. Qoldiq '+cd+' sanasida saqlandi'+(bf?'. Zaxira fayl: '+bf:''));
 }
  
 /* ---------- OMBOR ---------- */
@@ -1165,7 +1189,7 @@ function whDay(w,date){
 var WT={kirim:'Kirim',sarf:'Sarf (pishirish)',chiqim:'Chiqim',brak:'Sarf (qo\'lda)',tuzat:'Sanab tuzatish'};
 function stat(label,val,color){return '<div style="flex:1;min-width:130px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)"><div style="font-size:13px;color:var(--mut)">'+label+'</div><div style="font-size:26px;font-weight:800;'+(color?'color:'+color:'')+'">'+val+'</div></div>'}
 function renderWh(){
-  var ti={mol:'Mol go\'shti (1 ta = 1 list ≈ 760–770 g)',tovuq:'Tovuq go\'shti (1 ta = 1 list)',oyoq:'Tovuq oyoqchasi (dona)'};
+  var ti={mol:'Mol go\'shti (1 ta ≈ 760–770 g)',tovuq:'Tovuq go\'shti (dona)',oyoq:'Tovuq oyoqchasi (dona)'};
   $('#meatCard').innerHTML=Object.keys(MK).map(function(k,n){
     var mi=whKey(k);if(!mi)return '';var td=whDay(mi,today()),low=mi.qty<=mi.min,un=' '+esc(mi.unit);
     return '<div'+(n?' style="margin-top:16px;padding-top:14px;border-top:2px solid var(--line)"':'')+'><h2>'+ti[k]+'</h2><div class="row" style="align-items:stretch">'+
@@ -1189,13 +1213,13 @@ function renderOmborRep(){
   var d=odate||today();
   var h='<div style="overflow-x:auto"><table><thead><tr><th>Mahsulot</th><th class="r">Boshida</th><th class="r">Kirdi</th><th class="r">Pishirish / chiqim</th><th class="r">Sarf (qo\'lda) / tuzatish</th><th class="r">Oxirida</th></tr></thead><tbody>'+
     S.wh.map(function(w){var x=whDay(w,d);return '<tr><td><b>'+esc(w.name)+'</b></td><td class="r">'+r2(x.open)+'</td><td class="r" style="color:var(--ok)">'+(x.in?'+'+r2(x.in):'0')+'</td><td class="r">'+(x.out?'−'+r2(x.out):'0')+'</td><td class="r" style="'+(x.adj?'color:var(--bad);font-weight:700':'')+'">'+(x.adj?(x.adj>0?'+':'')+r2(x.adj):'0')+'</td><td class="r"><b>'+r2(x.close)+'</b> '+esc(w.unit)+'</td></tr>'}).join('')+'</tbody></table></div>';
-  var ck=S.cook.filter(function(c){return c.date==d}),agg={},tl=0,td2=0,tm={mol:0,tovuq:0,oyoq:0};
-  ck.forEach(function(c){var a=agg[c.name]||(agg[c.name]={l:0,d:0,mol:0,tovuq:0,oyoq:0});a.d+=c.dona;td2+=c.dona;(c.use||[{w:'mol',q:c.meat||0}]).forEach(function(u){a[u.w]+=u.q;tm[u.w]+=u.q})});
-  var wb={};cookNet(d).forEach(function(c){agg[c.name].l+=c.lists;tl+=c.lists;var k=wb[c.name]||(wb[c.name]={}),n=whoAt(c)||'—';k[n]=(k[n]||0)+c.dona});
-  Object.keys(agg).forEach(function(n){var a=agg[n];if(!a.d&&!a.l&&!a.mol&&!a.tovuq&&!a.oyoq)delete agg[n]});
-  h+='<h2 style="margin-top:16px">Shu kuni qo\'shilgan mahsulotlar</h2><div style="overflow-x:auto"><table><thead><tr><th>Mahsulot</th><th>Kim qo\'shdi</th><th class="r">List</th><th class="r">Dona</th><th class="r">Mol</th><th class="r">Tovuq</th><th class="r">Oyoqcha</th></tr></thead><tbody>'+
-    (Object.keys(agg).map(function(n){var a=agg[n];return '<tr><td>'+esc(n)+'</td><td>'+Object.keys(wb[n]||{}).map(function(k){return '<b>'+(k=='—'?k:'👤 '+esc(k))+'</b>: '+r2(wb[n][k])}).join('<br>')+'</td><td class="r">'+(a.l?r2(a.l):'—')+'</td><td class="r">'+r2(a.d)+'</td><td class="r">'+(a.mol?r2(a.mol):'—')+'</td><td class="r">'+(a.tovuq?r2(a.tovuq):'—')+'</td><td class="r">'+(a.oyoq?r2(a.oyoq):'—')+'</td></tr>'}).join('')||'<tr><td colspan="7" style="color:var(--mut)">Yozuv yo\'q</td></tr>')+
-    '</tbody>'+(Object.keys(agg).length?'<tfoot><tr><th>Jami</th><th></th><th class="r">'+r2(tl)+'</th><th class="r">'+r2(td2)+'</th><th class="r">'+r2(tm.mol)+'</th><th class="r">'+r2(tm.tovuq)+'</th><th class="r">'+r2(tm.oyoq)+'</th></tr></tfoot>':'')+'</table></div>';
+  var ck=S.cook.filter(function(c){return c.date==d}),agg={},td2=0,tm={mol:0,tovuq:0,oyoq:0};
+  ck.forEach(function(c){var a=agg[c.name]||(agg[c.name]={d:0,mol:0,tovuq:0,oyoq:0});a.d+=c.dona;td2+=c.dona;(c.use||[{w:'mol',q:c.meat||0}]).forEach(function(u){a[u.w]+=u.q;tm[u.w]+=u.q})});
+  var wb={};cookNet(d).forEach(function(c){var k=wb[c.name]||(wb[c.name]={}),n=whoAt(c)||'—';k[n]=(k[n]||0)+c.dona});
+  Object.keys(agg).forEach(function(n){var a=agg[n];if(!a.d&&!a.mol&&!a.tovuq&&!a.oyoq)delete agg[n]});
+  h+='<h2 style="margin-top:16px">Shu kuni qo\'shilgan mahsulotlar</h2><div style="overflow-x:auto"><table><thead><tr><th>Mahsulot</th><th>Kim qo\'shdi</th><th class="r">Dona</th><th class="r">Mol</th><th class="r">Tovuq</th><th class="r">Oyoqcha</th></tr></thead><tbody>'+
+    (Object.keys(agg).map(function(n){var a=agg[n];return '<tr><td>'+esc(n)+'</td><td>'+Object.keys(wb[n]||{}).map(function(k){return '<b>'+(k=='—'?k:'👤 '+esc(k))+'</b>: '+r2(wb[n][k])}).join('<br>')+'</td><td class="r">'+r2(a.d)+'</td><td class="r">'+(a.mol?r2(a.mol):'—')+'</td><td class="r">'+(a.tovuq?r2(a.tovuq):'—')+'</td><td class="r">'+(a.oyoq?r2(a.oyoq):'—')+'</td></tr>'}).join('')||'<tr><td colspan="6" style="color:var(--mut)">Yozuv yo\'q</td></tr>')+
+    '</tbody>'+(Object.keys(agg).length?'<tfoot><tr><th>Jami</th><th></th><th class="r">'+r2(td2)+'</th><th class="r">'+r2(tm.mol)+'</th><th class="r">'+r2(tm.tovuq)+'</th><th class="r">'+r2(tm.oyoq)+'</th></tr></tfoot>':'')+'</table></div>';
   var mv=S.whLog.filter(function(l){return l.date==d}).slice().reverse();
   h+='<h2 style="margin-top:16px">Harakatlar jadvali</h2><div style="overflow-x:auto"><table><thead><tr><th>Vaqt</th><th>Mahsulot</th><th>Tur</th><th class="r">O\'zgarish</th><th class="r">Qoldiq</th><th>Kim</th><th>Izoh</th></tr></thead><tbody>'+
     (mv.map(function(l){var bad=l.type=='brak'||l.type=='tuzat';return '<tr style="'+(bad?'color:var(--bad)':'')+'"><td>'+hm(l.t)+'</td><td>'+esc(l.name)+'</td><td>'+esc(WT[l.type]||'—')+'</td><td class="r"><b>'+(l.d>0?'+':'')+r2(l.d)+'</b> '+esc(l.unit)+'</td><td class="r">'+(l.bal==null?'—':r2(l.bal))+'</td><td style="white-space:nowrap"><b>'+who(l)+'</b></td><td>'+esc(l.note||'')+'</td></tr>'}).join('')||'<tr><td colspan="7" style="color:var(--mut)">Harakat yo\'q</td></tr>')+'</tbody></table></div>';
@@ -1242,7 +1266,7 @@ function meatOp(kind,k,nt){
  
 /* ---------- HISOBOT ---------- */
 var hsTab='today',rv='umumiy',qv='bugun',qDateSel=today();
-var PORD=['Naqd pul','Karta','QR kod','Click',"O'zimizniki"];
+var PORD=['Naqd pul','Karta','QR kod','Click'];
 function addDays(d,n){var p=d.split('-'),x=new Date(+p[0],+p[1]-1,+p[2]+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())}
 function retsIn(f,t){var o=[];S.sales.forEach(function(s){(s.ret||[]).forEach(function(r){if(r.date>=f&&r.date<=t)o.push(r)})});return o}
 function agg(ss,rets){
@@ -1258,7 +1282,7 @@ function agg(ss,rets){
 function kirimOf(a){var own=a.byPay["O'zimizniki"]||0;return {k:a.tot-own,own:own,cash:(a.byPay['Naqd pul']||0)+(a.byPay['Naqd']||0)}}
 function repSum(a,f,t){
   var keys=PORD.concat(Object.keys(a.byPay).filter(function(k){return PORD.indexOf(k)<0}));
-  return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:28px;font-weight:800;margin:4px 0">Jami savdo: '+fmt(a.tot)+' so\'m</div>'+(f?'<div style="display:flex;gap:8px"><button class="btn sm" data-sr="pay" data-f="'+f+'" data-t="'+t+'">🧾 Chek: to\'lov turlari</button><button class="btn sm" data-sr="prod" data-f="'+f+'" data-t="'+t+'">🧾 Chek: mahsulotlar</button></div>':'')+'</div><div style="font-size:24px;font-weight:800;color:var(--ok);margin:2px 0">Kirim (haqiqiy pul): '+fmt(kirimOf(a).k)+' so\'m</div><div style="color:var(--mut);font-size:16px;margin-bottom:4px">Jami savdodan o\'zimizniki ('+fmt(kirimOf(a).own)+') ayrilgan · shundan naqd: <b>'+fmt(kirimOf(a).cash)+'</b></div>'+(f&&expSum(f,t)?'<div style="font-size:20px;font-weight:800;color:var(--bad)">Chiqimlar: −'+fmt(expSum(f,t))+' so\'m</div><div style="font-size:20px;font-weight:800">Kassada qolishi kerak naqd: '+fmt(kirimOf(a).cash-expSum(f,t))+' so\'m</div>':'')+'<div>Cheklar soni: <b>'+a.n+'</b>'+(a.n?' · o\'rtacha chek: '+fmt(a.tot/a.n):'')+'</div>'+(a.retAmt?'<div style="color:var(--bad);font-weight:700">Qaytarilgan/bekor qilingan: −'+fmt(a.retAmt)+' so\'m ('+a.retN+' ta) — jamidan ayrilgan</div>':'')+
+  return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:28px;font-weight:800;margin:4px 0">Jami savdo: '+fmt(a.tot)+' so\'m</div>'+(f?'<div style="display:flex;gap:8px"><button class="btn sm" data-sr="pay" data-f="'+f+'" data-t="'+t+'">🧾 Chek: to\'lov turlari</button><button class="btn sm" data-sr="prod" data-f="'+f+'" data-t="'+t+'">🧾 Chek: mahsulotlar</button></div>':'')+'</div>'+(kirimOf(a).own?'<div style="font-size:24px;font-weight:800;color:var(--ok);margin:2px 0">Kirim (haqiqiy pul): '+fmt(kirimOf(a).k)+' so\'m</div>':'')+'<div style="color:var(--mut);font-size:16px;margin-bottom:4px">'+(kirimOf(a).own?'Jami savdodan o\'zimizniki ('+fmt(kirimOf(a).own)+') ayrilgan · shundan':'Shundan')+' naqd: <b>'+fmt(kirimOf(a).cash)+'</b></div>'+(f&&expSum(f,t)?'<div style="font-size:20px;font-weight:800;color:var(--bad)">Chiqimlar: −'+fmt(expSum(f,t))+' so\'m</div><div style="font-size:20px;font-weight:800">Kassada qolishi kerak naqd: '+fmt(kirimOf(a).cash-expSum(f,t))+' so\'m</div>':'')+'<div>Cheklar soni: <b>'+a.n+'</b>'+(a.n?' · o\'rtacha chek: '+fmt(a.tot/a.n):'')+'</div>'+(a.retAmt?'<div style="color:var(--bad);font-weight:700">Qaytarilgan/bekor qilingan: −'+fmt(a.retAmt)+' so\'m ('+a.retN+' ta) — jamidan ayrilgan</div>':'')+
     '<h2 style="margin-top:10px">To\'lov turi bo\'yicha</h2>'+keys.map(function(p){var v=a.byPay[p]||0;if(!v&&PORD.indexOf(p)<0)return '';return '<div style="display:flex;justify-content:space-between;max-width:380px'+(p=="O'zimizniki"?';color:var(--warn);font-weight:700':'')+'"><span>'+esc(p)+'</span><b>'+fmt(v)+'</b></div>'}).join('');
 }
 function repProd(a){
@@ -1336,9 +1360,10 @@ function doExpVoid(){
   vd=null;save();closeModal();renderExp();toast('Chiqim bekor qilindi');
 }
 function repWaste(f,t){
-  var l=S.waste.filter(function(x){return x.date>=f&&x.date<=t});if(!l.length)return '';
-  var q=0,v=0;l.forEach(function(x){q+=x.qty;v+=x.qty*x.price});
-  return '<h2 style="margin-top:12px">🔥 Kuygan mahsulot: '+q+' dona ('+fmt(v)+' so\'m qiymatida)</h2>'+l.slice().reverse().map(function(x){return '<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>'+(f==t?'':x.date+' ')+hm(x.t)+'</b> · '+esc(x.name)+' · <b>'+x.qty+' dona</b></div>'}).join('');
+  var l=subRecs(f,t);
+  function box(ttl,g){if(!g.length)return '';var q=0,v=0;g.forEach(function(x){q+=x.n;v+=x.n*x.price});
+    return '<h2 style="margin-top:12px;color:var(--bad)">'+ttl+': −'+r2(q)+' dona ('+fmt(v)+' so\'m qiymatida)</h2>'+g.slice().reverse().map(function(x){return '<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>'+(f==t?'':x.date+' ')+hm(x.t)+'</b> · '+(x.by?'👤 '+esc(x.by)+' · ':'')+'<b>'+esc(x.name)+'</b> · <b style="color:var(--bad)">−'+r2(x.n)+' dona</b> · '+fmt(x.n*x.price)+' so\'m</div>'}).join('')}
+  return box('➖ Sababsiz ayirilgan',l.filter(function(x){return !x.burn}))+box('🔥 Kuygan mahsulot',l.filter(function(x){return x.burn}));
 }
 function repExp(f,t){
   var l=expIn(f,t);if(!l.length)return '';
@@ -1400,7 +1425,7 @@ function sumReceipt(kind,f,t){
     keys.forEach(function(k){var v=a.byPay[k]||0;if(v)h+='<div class="l"><span>'+esc(k)+':</span><span>'+fmt(v)+'</span></div>'});
     if(a.retAmt)h+='<div class="l"><span>Qaytarilgan (jamidan ayrilgan):</span><span>−'+fmt(a.retAmt)+'</span></div>';
     var kk=kirimOf(a);
-    h+='<hr><div class="l"><b>JAMI SAVDO:</b><b>'+fmt(a.tot)+'</b></div>'+(kk.own?'<div class="l"><span>O\'zimizniki (pulsiz):</span><span>−'+fmt(kk.own)+'</span></div>':'')+'<div class="l"><b>KIRIM (pul):</b><b>'+fmt(kk.k)+'</b></div><div class="l"><span>shundan naqd:</span><span>'+fmt(kk.cash)+'</span></div>'+(expSum(f,t)?'<div class="l"><span>Chiqimlar:</span><span>−'+fmt(expSum(f,t))+'</span></div><div class="l"><b>KASSADA NAQD:</b><b>'+fmt(kk.cash-expSum(f,t))+'</b></div>':'')+'<div class="l"><span>Cheklar soni:</span><span>'+a.n+'</span></div>';
+    h+='<hr><div class="l"><b>JAMI SAVDO:</b><b>'+fmt(a.tot)+'</b></div>'+(kk.own?'<div class="l"><span>O\'zimizniki (pulsiz):</span><span>−'+fmt(kk.own)+'</span></div><div class="l"><b>KIRIM (pul):</b><b>'+fmt(kk.k)+'</b></div>':'')+'<div class="l"><span>shundan naqd:</span><span>'+fmt(kk.cash)+'</span></div>'+(expSum(f,t)?'<div class="l"><span>Chiqimlar:</span><span>−'+fmt(expSum(f,t))+'</span></div><div class="l"><b>KASSADA NAQD:</b><b>'+fmt(kk.cash-expSum(f,t))+'</b></div>':'')+'<div class="l"><span>Cheklar soni:</span><span>'+a.n+'</span></div>';
   }else{
     /* har bir bo'lim alohida: mahsulotlari, jami; oxirida bo'limlar yig'indisi */
     var gl=groupLines(prodGroups(ss,retsIn(f,t))),pc=gl.pc,ps=gl.ps;
@@ -1442,19 +1467,19 @@ function stockRows(){
   return S.products.filter(function(p){return (S.stock[p.id]||0)>0});
 }
 function stockGroups(rows,qtyOf){
-  var d=today(),add={},sold={},out='';
-  cookNet(d).forEach(function(c){add[c.pid]=(add[c.pid]||0)+c.dona});
+  var d=today(),add={},sold={},sub={},lft={},out='';leftIn(d,d).forEach(function(x){lft[x.pid]=(lft[x.pid]||0)+x.dona});
+  cookAll(d,d).forEach(function(c){add[c.pid]=(add[c.pid]||0)+c.dona});subRecs(d).forEach(function(x){sub[x.pid]=(sub[x.pid]||0)+x.n});
   S.sales.forEach(function(x){if(x.date==d)x.items.forEach(function(i){sold[i.id]=(sold[i.id]||0)+i.qty-retQty(x,i.id)})});
   function sum(g){return g.reduce(function(a,p){return a+qtyOf(p)},0)}
   function val(g){return g.reduce(function(a,p){return a+qtyOf(p)*p.price},0)}
-  function head(t,g){return '<tr class="qh"><td colspan="3">'+esc(t)+'</td><td class="r">'+r2(sum(g))+'</td><td></td><td class="r">'+fmt(val(g))+'</td></tr>'}
-  function row(p){return '<tr><td><b>'+esc(p.name)+'</b></td><td class="r">'+(add[p.id]?'+'+r2(add[p.id]):'—')+'</td><td class="r">'+(sold[p.id]?r2(sold[p.id]):'—')+'</td><td class="r"><b class="qn">'+r2(qtyOf(p))+'</b></td><td class="r">'+fmt(p.price)+'</td><td class="r"><b>'+fmt(qtyOf(p)*p.price)+'</b></td></tr>'}
+  function head(t,g){return '<tr class="qh"><td colspan="4">'+esc(t)+'</td><td class="r">'+r2(sum(g))+'</td><td></td><td class="r">'+fmt(val(g))+'</td></tr>'}
+  function row(p){return '<tr><td><b>'+esc(p.name)+'</b></td><td class="r">'+(add[p.id]?'+'+r2(add[p.id]):(lft[p.id]?'':'—'))+(lft[p.id]?' <small style="color:var(--mut)">+'+r2(lft[p.id])+' kechadan</small>':'')+'</td><td class="r">'+(sold[p.id]?r2(sold[p.id]):'—')+'</td><td class="r">'+(sub[p.id]?'<b style="color:var(--bad)">−'+r2(sub[p.id])+'</b>':'—')+'</td><td class="r"><b class="qn">'+r2(qtyOf(p))+'</b></td><td class="r">'+fmt(p.price)+'</td><td class="r"><b>'+fmt(qtyOf(p)*p.price)+'</b></td></tr>'}
   cats().forEach(function(c){
     var g=rows.filter(function(p){return p.cat==c});if(!g.length)return;
     if(c=='Somsa')SUBS.forEach(function(sb){var h=g.filter(function(p){return (p.sub||'Buyurtmaga')==sb});if(h.length)out+=head('Somsa · '+sb,h)+h.map(row).join('')});
     else out+=head(c,g)+g.map(row).join('');
   });
-  return out+'<tr class="qt"><td colspan="3">UMUMIY QOLDIQ</td><td class="r">'+r2(sum(rows))+' dona</td><td></td><td class="r">'+fmt(val(rows))+' so\'m</td></tr>';
+  return out+'<tr class="qt"><td colspan="4">UMUMIY QOLDIQ</td><td class="r">'+r2(sum(rows))+' dona</td><td></td><td class="r">'+fmt(val(rows))+' so\'m</td></tr>';
 }
 /* yopilgan kun: nomi, soni, narxi, jami */
 function closeRows(l){
@@ -1472,13 +1497,13 @@ function renderQ(){
     h='<div class="row" style="align-items:stretch;margin-top:4px">'+stat('Umumiy qoldiq',r2(tot)+' dona')+stat('Qoldiqning jami narxi',fmt(tv)+' so\'m','var(--ok)')+stat('Mahsulot turi',rows.length+' xil')+'</div><div style="color:var(--mut);margin-bottom:6px">'+today()+' '+hm(Date.now())+' holatiga. Faqat hozir qoldig\'i bor mahsulotlar ko\'rinadi.</div>'+
       '<div class="row"><button class="btn pri" data-qp="bugun">🧾 Chek: bugungi qoldiq</button></div>'+
       S.closes.filter(function(c){return c.date==today()}).map(function(c){return '<div class="row" style="align-items:center;border:2px solid var(--line);border-radius:18px;padding:8px 12px"><span style="flex:1">Bugun <b>'+closeAt(c)+'</b> da kun yopilgan. O\'sha paytdagi qoldiq saqlangan.</span><button class="btn" data-qp="'+c.t+'">🧾 Yopilgandagi qoldiq cheki</button></div>'}).join('')+
-      (rows.length?'<div style="overflow-x:auto"><table class="qtb"><thead><tr><th>Mahsulot</th><th class="r">Bugun qo\'shildi</th><th class="r">Bugun sotildi</th><th class="r">Qoldi</th><th class="r">Narxi</th><th class="r">Jami narxi</th></tr></thead><tbody>'+stockGroups(rows,function(p){return S.stock[p.id]})+'</tbody></table></div>':'<div style="color:var(--mut);padding:10px 0">Qoldiq yo\'q</div>');
+      (rows.length?'<div style="overflow-x:auto"><table class="qtb"><thead><tr><th>Mahsulot</th><th class="r">Bugun qo\'shildi</th><th class="r">Bugun sotildi</th><th class="r">Ayirildi</th><th class="r">Qoldi</th><th class="r">Narxi</th><th class="r">Jami narxi</th></tr></thead><tbody>'+stockGroups(rows,function(p){return S.stock[p.id]})+'</tbody></table></div>':'<div style="color:var(--mut);padding:10px 0">Qoldiq yo\'q</div>');
     var sm=S.semi.filter(function(w){return w.qty>0});
     if(sm.length)h+='<h2 style="margin-top:14px">Yarim tayyor (ombor jadvali)</h2><table><tbody>'+sm.map(function(w){return '<tr><td>'+esc(w.name)+'</td><td class="r"><b>'+w.qty+' '+esc(w.unit)+'</b></td></tr>'}).join('')+'</tbody></table>';
   }else{
     var cl=S.closes.filter(function(c){return c.date==qDateSel});
     h='<div class="row" style="align-items:center"><label>Sana: <input type="date" id="qDate" value="'+qDateSel+'"></label></div>'+
-      '<div style="font-size:14px;color:var(--mut);margin:6px 0">Ombor bo\'limida "Kunni yopish" bosilgandagi qoldiq shu yerda sanasi bilan saqlanadi.</div>';
+      '<div style="font-size:14px;color:var(--mut);margin:6px 0">"Umumiy" bo\'limida "Kunni yopish" bosilgandagi qoldiq shu yerda sanasi bilan saqlanadi.</div>';
     if(!cl.length)h+='<div style="color:var(--mut);padding:8px 0">'+(qDateSel==today()?'Bugun kun hali yopilmagan. Hozirgi qoldiq uchun "Bugungi qoldiq" ni bosing.':'Bu sanada kun yopilmagan, shuning uchun qoldiq saqlanmagan.')+'</div>';
     cl.forEach(function(c){
       var wo=c.wo||[],kp=c.kept||[],tw=wo.reduce(function(a,x){return a+x.qty},0);
@@ -1494,31 +1519,152 @@ function renderQ(){
 function renderRep(){
   document.querySelectorAll('#hsTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.hs==hsTab)});
   document.querySelectorAll('.hsp').forEach(function(e){e.classList.toggle('on',e.id=='hs-'+hsTab)});
-  var ob=$('#ownBox');ob.style.display=hsTab=='stock'?'none':'';
+  var ob=$('#ownBox'),ow=function(l,t){l=l.filter(function(x){return x.own});ob.style.display=l.length?'':'none';ob.innerHTML=l.length?ownHtml(l,t):''};ow([]);
   if(hsTab=='today'){
     var d=today(),ss=S.sales.filter(function(x){return x.date==d}),a=agg(ss,retsIn(d,d));
-    $('#repT').innerHTML='<div style="font-size:16px;color:var(--mut)">'+d+'</div>'+repSum(a,d,d)+'<h2 style="margin-top:12px">Cheklar</h2>'+repChecks(ss,false)+repProd(a)+repWaste(d,d)+repExp(d,d)+
-      repCook(d,d);
+    $('#repT').innerHTML='<div style="font-size:16px;color:var(--mut)">'+d+'</div>'+repSum(a,d,d)+repWaste(d,d)+'<h2 style="margin-top:12px">Cheklar</h2>'+repChecks(ss,false)+repProd(a)+repExp(d,d)+
+      repCook(d,d)+repLeft(d,d);
     $('#repT').dataset.tsv=tsvOf(a);
-    ob.innerHTML=ownHtml(ss.filter(function(x){return x.own}),'bugun');
+    ow(ss,'bugun');
   }else if(hsTab=='range'){
     document.querySelectorAll('#rvTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.rv==rv)});
     var r=rangeDates(),ss=S.sales.filter(function(x){return x.date>=r.f&&x.date<=r.t}),a=agg(ss,retsIn(r.f,r.t)),h='<div style="font-size:16px;color:var(--mut);margin:6px 0">'+r.f+(r.t!=r.f?' → '+r.t:'')+'</div>';
-    if(rv=='umumiy')h+=repSum(a,r.f,r.t)+repProd(a)+repWaste(r.f,r.t)+repExp(r.f,r.t)+repCook(r.f,r.t);
+    if(rv=='umumiy')h+=repSum(a,r.f,r.t)+repWaste(r.f,r.t)+repProd(a)+repExp(r.f,r.t)+repCook(r.f,r.t)+repLeft(r.f,r.t);
     else if(rv=='alohida'){
       var d=r.f,cnt=0;
       while(d<=r.t&&cnt<400){
         var sd=ss.filter(function(x){return x.date==d}),rd=retsIn(d,d),ad=agg(sd,rd);
-        h+='<div class="hday"><h2>'+d+'</h2>'+(sd.length||rd.length?repSum(ad,d,d)+repProd(ad)+repWaste(d,d)+repExp(d,d):'<div style="color:var(--mut)">Savdo yo\'q</div>')+(S.cook.some(function(c){return c.date==d})?repCook(d,d):'')+'</div>';
+        h+='<div class="hday"><h2>'+d+'</h2>'+(sd.length||rd.length?repSum(ad,d,d)+repWaste(d,d)+repProd(ad)+repExp(d,d):'<div style="color:var(--mut)">Savdo yo\'q</div>'+repWaste(d,d))+(S.cook.some(function(c){return c.date==d})?repCook(d,d)+repLeft(d,d):'')+'</div>';
         d=addDays(d,1);cnt++;
       }
     }else h+=repChecks(ss,true);
     $('#repR').innerHTML=h;$('#repR').dataset.tsv=tsvOf(a);
-    ob.innerHTML=ownHtml(ss.filter(function(x){return x.own}),r.f==r.t?r.f:r.f+' → '+r.t);
+    ow(ss,r.f==r.t?r.f:r.f+' → '+r.t);
   }else renderQ();
 }
 function copyText(t,msg){
   try{navigator.clipboard.writeText(t).then(function(){toast(msg)},function(){toast('Nusxalab bo\'lmadi: matnni qo\'lda belgilang')})}catch(e){toast('Nusxalab bo\'lmadi: matnni qo\'lda belgilang')}
+}
+ 
+/* ---------- UMUMIY: kechadan qolgan + chiqqan − sotilgan − ayirilgan = qolgan ---------- */
+var umD='',umv='kech';
+var UMN={kech:['Kechadan qolgan','','Kechadan qolgan mahsulotlar'],chiq:['Chiqqan','+','Chiqqan mahsulotlar'],sot:['Sotilgan','−','Sotilgan mahsulotlar'],ayir:['Ayirilgan','−','Ayirilgan mahsulotlar'],qol:['Qolgan','=','Qolgan mahsulotlar']};
+function umAgg(l){var m={},o=[];l.forEach(function(x){var k=x.id+'|'+x.name,b=m[k];if(!b){b=m[k]={id:x.id,name:x.name,cat:x.cat,qty:0,sum:0,k:0,lists:0};o.push(b)}b.qty+=x.qty;b.sum+=x.qty*(x.price||0);b.k++;b.lists+=x.lists||0});o.forEach(function(b){b.price=b.qty?b.sum/b.qty:0});return o}
+/* d kuni qolgan mahsulot: bugun — hozirgi qoldiq (kun yopilgan bo'lsa, yopilgandagisi bilan), oldingi kun — yopilgandagi qoldiq; saqlanmagan bo'lsa null.
+   Kun yopilgach o'sha kuni qaytarib qo'shilgani ikki marta sanalmaydi */
+function umLeft(d){
+  var cl=S.closes.filter(function(c){return c.date==d}).sort(function(a,b){return a.t-b.t}),l=[],c=cl[cl.length-1],ok=function(x){return closePr(x)!=null},pid=function(x){var p=x.id!=null?null:byName(x.name);return {id:x.id!=null?x.id:(p?p.id:x.name),name:x.name,cat:x.cat,qty:x.qty,price:closePr(x)}};
+  cl.forEach(function(z,i){
+    var nx=cl[i+1]?cl[i+1].t:Infinity;
+    l=l.concat((z.wo||[]).filter(ok).map(pid).map(function(x){leftIn(d,d).forEach(function(y){if(y.pid==x.id&&y.t>z.t&&y.t<nx)x.qty-=y.dona});return x}).filter(function(x){return x.qty>0}));
+  });
+  if(d==today())l=l.concat(stockRows().map(function(p){return {id:p.id,name:p.name,cat:p.cat,qty:S.stock[p.id],price:p.price}}));
+  else if(!c)return null;else l=l.concat((c.kept||[]).filter(ok).map(pid));
+  return umAgg(l);
+}
+function umData(d){
+  var ad=umAgg(cookAll(d,d).map(function(c){var p=prod(c.pid);return {id:c.pid,name:c.name,cat:p&&p.cat,qty:c.dona,price:c.price,lists:c.lists}})),
+    sl=S.sales.filter(function(x){return x.date==d}),rt=retsIn(d,d),sg=prodGroups(sl,rt),lf=umLeft(d),sb=subRecs(d),car=null,m={},o=[],
+    Q=function(l,k){return l.reduce(function(a,x){return a+x[k]},0)};
+  if(lf){
+    var put=function(id,name,cat,q){var b=m[id];if(!b){var p=prod(id);b=m[id]={id:id,name:p?p.name:name,cat:p?p.cat:cat,qty:0,price:p?p.price:0};o.push(b)}b.qty=r2(b.qty+q)};
+    lf.forEach(function(x){put(x.id,x.name,x.cat,x.qty)});
+    sl.forEach(function(x){x.items.forEach(function(i){put(i.id,i.name,'',i.qty)})});rt.forEach(function(r){r.items.forEach(function(i){put(i.id,i.name,'',-i.qty)})});
+    sb.forEach(function(x){put(x.pid,x.name,'',x.n)});ad.forEach(function(x){put(x.id,x.name,x.cat,-x.qty)});
+    car=o.filter(function(x){return x.qty>0});
+  }
+  var t={kech:car?[Q(car,'qty'),car.reduce(function(a,x){return a+x.qty*x.price},0)]:null,chiq:[Q(ad,'qty'),Q(ad,'sum')],sot:[Q(sg,'q'),Q(sg,'sum')],ayir:[Q(sb,'n'),sb.reduce(function(a,x){return a+x.n*x.price},0)],qol:lf?[Q(lf,'qty'),Q(lf,'sum')]:null};
+  return {ad:ad,sg:sg,lf:lf,sb:sb.slice().sort(function(a,b){return a.t-b.t}),car:car,t:t,ex:lf?r2(t.qol[0]+t.sot[0]+t.ayir[0]-t.chiq[0]-t.kech[0]):0};
+}
+function umGroups(k,u){return k=='sot'?u.sg:qGroups(k=='kech'?u.car||[]:(k=='chiq'?u.ad:u.lf||[]))}
+/* KECHADAN QOLGANNI QO'SHISH: faqat kassa qoldig'iga yoziladi, ombordan go'sht ayrilmaydi. Ichimlik va yarim tayyor o'zi o'tadi */
+function canLeft(p){return p&&!p.inf&&!p.keep&&p.cat!='Ichimlik'&&p.cat!='Yarim tayyor'}
+function leftSrc(){
+  var T=today(),w='',c=null;S.closes.forEach(function(x){if(!c||x.t>c.t)c=x});
+  S.sales.concat(S.cook,S.left).forEach(function(x){if(x.date<T&&x.date>w)w=x.date});
+  if(!c||c.date<w)return {open:w,items:[]};
+  return {c:c,open:'',items:(c.wo||[]).map(function(x){var p=x.id!=null?prod(x.id):byName(x.name);if(!canLeft(p))return null;
+    return {p:p,qty:Math.max(0,x.qty-S.left.reduce(function(a,z){return a+(z.pid==p.id&&z.t>c.t?z.dona:0)},0))}}).filter(function(x){return x&&x.qty>0})};
+}
+function leftRem(id){return leftSrc().items.reduce(function(a,x){return a+(x.p.id==id?x.qty:0)},0)}
+function openLeft(id,q){var p=prod(id);if(!canLeft(p))return;ck={id:id,buf:q?String(q):'',op:'add',burn:false,left:true,pre:!!q};drawCook()}
+function leftAsk(p,n){
+  var r=leftRem(p.id);ckPend={left:[{id:p.id,n:n}]};
+  modal('<h2>Kechadan qolganmi?</h2><p style="font-size:1.1em"><b>'+esc(p.name)+'</b>: <b>'+n+' dona</b> kassa qoldig\'iga qo\'shiladi.</p><p>Ombordan hech narsa ayrilmaydi.</p>'+
+    (n>r?'<p style="color:var(--bad);font-weight:700">⚠ Kun yopilganda '+(r?'bundan '+r+' dona qolgan edi':'bunday mahsulot qolmagan edi')+'. Bugun chiqqan bo\'lsa, «Kassa»dagi ⋯ orqali qo\'shing.</p>':'')+
+    '<div class="row" style="margin-top:14px"><button class="btn ok" data-lfok="1" style="flex:1">Ha, qo\'shish</button><button class="btn" data-close="1">Yo\'q</button></div>');
+}
+function leftAll(){
+  var l=leftSrc().items;if(!l.length)return;ckPend={left:l.map(function(x){return {id:x.p.id,n:x.qty}})};
+  modal('<h2>Hammasini qo\'shasizmi?</h2><p>'+l.map(function(x){return esc(x.p.name)+' <b>'+x.qty+'</b>'}).join(', ')+'</p><p>Jami <b>'+l.reduce(function(a,x){return a+x.qty},0)+' dona</b> kassa qoldig\'iga qo\'shiladi. Ombordan hech narsa ayrilmaydi.</p><div class="row" style="margin-top:14px"><button class="btn ok" data-lfok="1" style="flex:1">Ha, qo\'shish</button><button class="btn" data-close="1">Yo\'q</button></div>');
+}
+function leftPick(){
+  modal('<h2>Kechadan qolgan mahsulot</h2>'+cats().map(function(c){var l=S.products.filter(function(p){return p.cat==c&&canLeft(p)});return l.length?'<div style="font-weight:800;color:var(--pri);margin:10px 0 6px">'+esc(c)+'</div><div class="lfg">'+l.map(function(p){return '<button class="btn" data-lfadd="'+p.id+'">'+esc(p.name)+'</button>'}).join('')+'</div>':''}).join('')+
+    '<div class="row rpa"><button class="btn" data-close="1" style="flex:1">Yopish</button></div>');
+}
+function doLeft(){
+  if(!ckPend||!ckPend.left)return;var l=ckPend.left,q=0;ckPend=null;
+  l.forEach(function(x){
+    var p=prod(x.id),r=leftRem(x.id);if(!canLeft(p)||!(x.n>0))return;
+    S.stock[p.id]=(S.stock[p.id]||0)+x.n;q+=x.n;
+    S.left.push({id:Date.now()+'-'+S.left.length,t:Date.now(),date:today(),by:curName(),pid:p.id,name:p.name,dona:x.n,price:p.price});
+    log('kechadan',p.name+' +'+x.n+' dona kechadan qolgan deb qo\'shildi (ombordan ayrilmadi)',{sus:x.n>r,why:x.n>r?['Kun yopilganda '+(r?r+' dona':'0 dona')+' qolgan edi, '+x.n+' dona qo\'shildi. Yangi chiqqan somsaning go\'shti yashirilgan bo\'lishi mumkin']:[]});
+  });
+  save();closeModal();renderUm();toast('Kechadan qolgan +'+q+' dona qo\'shildi');
+}
+function undoLeft(id){
+  var x=S.left.filter(function(z){return z.id==id&&z.date==today()})[0];if(!x)return;
+  if(avail(x.pid)-(cart[x.pid]||0)<x.dona)return toast('Bekor bo\'lmaydi: bir qismi sotilgan yoki chekda turibdi');
+  S.left=S.left.filter(function(z){return z!==x});S.stock[x.pid]-=x.dona;
+  log('kechadan',x.name+' −'+x.dona+' dona: kechadan qolgan deb qo\'shilgani bekor qilindi');save();closeModal();renderUm();toast(x.name+' −'+x.dona+' dona, bekor qilindi');
+}
+function leftBox(){
+  var z=leftSrc(),h='<div class="lfb">';
+  if(z.open)h+='<div style="color:var(--bad);font-weight:700;margin-bottom:8px">⚠ '+z.open+' kuni yopilmagan: qolgan somsa o\'zi kassada turibdi, qaytadan qo\'shmang.</div>';
+  else if(z.items.length)h+='<div class="lfh"><span><b>Kun yopilganda o\'chgan</b> <small>('+z.c.date+' '+hm(z.c.t)+'). Bosib qo\'shing:</small></span><button class="btn sm ok" data-lfall="1">Hammasini qo\'shish</button></div><div class="lfg">'+z.items.map(function(x){return '<button class="btn" data-lfadd="'+x.p.id+'" data-q="'+x.qty+'">+ '+esc(x.p.name)+' <b>'+x.qty+'</b></button>'}).join('')+'</div>';
+  h+='<div class="row" style="margin:8px 0 0"><button class="btn pri" data-lfpick="1">+ '+(z.items.length?'Boshqa mahsulot':'Kechadan qolgan qo\'shish')+'</button><span style="flex:1;color:var(--mut);font-size:15px">Ombordan go\'sht ayrilmaydi. Ichimlik va yarim tayyor o\'zi o\'tadi.</span></div>';
+  return h+'</div>';
+}
+/* bugun qo'lda qo'shilganlar: adashsa bekor qilinadi */
+function leftMine(){
+  var l=leftIn(today(),today());
+  return l.length?'<h2 style="margin:16px 0 4px">Bugun qo\'lda qo\'shilganlar</h2>'+l.slice().reverse().map(function(x){return '<div class="lfr"><span><b>'+hm(x.t)+'</b> · '+(x.by?'👤 '+esc(x.by)+' · ':'')+'<b>'+esc(x.name)+' +'+r2(x.dona)+'</b></span><button class="btn sm bad" data-lfundo="'+x.id+'">Bekor qilish</button></div>'}).join(''):'';
+}
+/* har bir bo'lim uchun hisobot cheki */
+function umReceipt(k,d){
+  var u=umData(d),n=new Date(),g,t=u.t[k];if(!t)return '';
+  var h='<div id="receipt"><div class="c shop">'+esc(S.shop)+'</div><div class="c"><b>'+UMN[k][2].toUpperCase()+'<br>'+d+'</b></div><div class="c">Chop etildi: '+today()+' '+hm(n.getTime())+(curName()?' · '+esc(curName()):'')+'</div><hr>';
+  if(k=='ayir'){
+    [['SABABSIZ AYIRILGAN',false],['KUYGAN',true]].forEach(function(z){var l=u.sb.filter(function(x){return !!x.burn==z[1]}),q=0,v=0;if(!l.length)return;
+      h+='<div class="gh">'+z[0]+'</div>'+l.map(function(x){q+=x.n;v+=x.n*x.price;return '<div class="l prl"><span>'+hm(x.t)+' '+esc(x.name)+' '+r2(x.n)+'ta'+(x.by?' · '+esc(x.by):'')+'</span><span>'+fmt(x.n*x.price)+'</span></div>'}).join('')+'<div class="l gt"><span>Jami: '+r2(q)+' ta</span><span>'+fmt(v)+'</span></div>'});
+    if(!u.sb.length)h+='<div class="c">Hech narsa ayirilmagan</div>';
+  }else{g=umGroups(k,u);h+=groupLines(g).h||'<div class="c">Yo\'q</div>'}
+  return h+'<hr><div class="l"><b>Jami dona:</b><b>'+r2(t[0])+' ta</b></div><div class="l tot"><span>'+(k=='sot'?'JAMI SAVDO':'JAMI')+':</span><span>'+fmt(t[1])+'</span></div></div>';
+}
+function umTable(gs,note){
+  var q=0,v=0;
+  return '<div style="overflow-x:auto"><table><thead><tr><th>Mahsulot</th><th class="r">Soni</th><th class="r">Narxi</th><th class="r">Jami narxi</th></tr></thead><tbody>'+gs.map(function(g){q+=g.q;v+=g.sum;
+    return '<tr class="qh"><td>'+esc(g.name)+'</td><td class="r">'+r2(g.q)+'</td><td></td><td class="r">'+fmt(g.sum)+'</td></tr>'+g.items.map(function(b){return '<tr><td><b>'+esc(b.name)+'</b>'+(note&&note[b.name+'|'+g.name]?' <small style="color:var(--mut)">'+note[b.name+'|'+g.name]+'</small>':'')+'</td><td class="r"><b class="qn">'+r2(b.q)+'</b></td><td class="r">'+fmt(b.q?Math.round(b.sum/b.q):0)+'</td><td class="r"><b>'+fmt(b.sum)+'</b></td></tr>'}).join('')}).join('')+
+    '<tr class="qt"><td>JAMI</td><td class="r">'+r2(q)+' dona</td><td></td><td class="r">'+fmt(v)+' so\'m</td></tr></tbody></table></div>';
+}
+function renderUm(){
+  var d=umD||today(),now=d==today(),cl=S.closes.filter(function(c){return c.date==d}),u=umData(d),v=umv;
+  $('#umDate').value=d;$('#umNow').style.display=now?'none':'';$('#closeDay').style.display=now?'':'none';
+  $('#umAt').innerHTML=cl.length?'Kun yopilgan: <b>'+closeAt(cl[cl.length-1])+'</b>':(now?'Hozir '+hm(Date.now())+' holatiga':'Bu kun yopilmagan');
+  var h='<div class="umg">'+Object.keys(UMN).map(function(k){var z=u.t[k];
+    return '<button data-um="'+k+'" class="'+(v==k?'on ':'')+(k=='ayir'&&z[0]?'neg':'')+'"><span>'+(UMN[k][1]?'<i>'+UMN[k][1]+'</i> ':'')+UMN[k][0]+'</span><b>'+(z?r2(z[0])+' dona':'—')+'</b><small>'+(z?fmt(z[1])+' so\'m':'saqlanmagan')+'</small></button>'}).join('')+'</div>';
+  if(u.ex)h+='<div class="umf" style="color:var(--bad)"><span>Hisobda farq: <b>'+(u.ex>0?'+':'')+u.ex+' dona</b> (mahsulot o\'chirilgan yoki qoldiq qo\'lda o\'zgargan)</span></div>';
+  var no=function(m){return '<div style="color:var(--mut);padding:14px 0;font-size:18px">'+m+'</div>'},gs=v=='ayir'?null:umGroups(v,u),nt={};
+  h+='<div class="card"><div class="umt"><h2>'+UMN[v][2]+'</h2>'+(u.t[v]?'<button class="btn pri" data-umr="'+v+'">🧾 Chek chiqarish</button>':'')+'</div>';
+  if(v=='kech'&&now&&!BOSS)h+=leftBox();
+  var catOf=function(b){var p=prod(b.id);return b.name+'|'+(b.cat||(p?p.cat:'Boshqa'))};
+  if(v=='chiq')u.ad.forEach(function(b){nt[catOf(b)]=b.k>1?b.k+' marta':''});
+  if(v=='kech'&&u.car){var lm={};leftIn(d,d).forEach(function(x){lm[x.pid]=(lm[x.pid]||0)+x.dona});u.car.forEach(function(b){if(lm[b.id])nt[catOf(b)]='↩ '+r2(lm[b.id])+' tasi qo\'lda qo\'shilgan'})}
+  if(v=='ayir')h+=u.sb.length?'<div style="overflow-x:auto"><table><thead><tr><th>Vaqti</th><th>Kim</th><th>Mahsulot</th><th>Sababi</th><th class="r">Soni</th><th class="r">Jami narxi</th></tr></thead><tbody>'+u.sb.map(function(x){return '<tr><td><b>'+hm(x.t)+'</b></td><td>'+(x.by?'👤 '+esc(x.by):'—')+'</td><td><b>'+esc(x.name)+'</b></td><td>'+(x.burn?'🔥 Kuydi':'Sababsiz')+'</td><td class="r"><b class="qn" style="color:var(--bad)">−'+r2(x.n)+'</b></td><td class="r"><b>'+fmt(x.n*x.price)+'</b></td></tr>'}).join('')+'<tr class="qt"><td colspan="4">JAMI</td><td class="r">−'+r2(u.t.ayir[0])+' dona</td><td class="r">'+fmt(u.t.ayir[1])+' so\'m</td></tr></tbody></table></div>':no('Hech narsa ayirilmagan ✓');
+  else if(!u.t[v])h+=no('Bu kun yopilmagan, shuning uchun qoldiq saqlanmagan');
+  else h+=gs.length?umTable(gs,nt):no({kech:'Kechadan hech narsa qolmagan',chiq:'Mahsulot qo\'shilmagan',sot:'Savdo yo\'q',qol:'Qoldiq yo\'q'}[v]);
+  if(v=='kech'&&now&&!BOSS)h+=leftMine();
+  $('#umBox').innerHTML=h+'</div>';
 }
  
 /* ---------- MAHSULOTLAR ---------- */
@@ -1527,13 +1673,13 @@ function renderProd(){
   $('#pCatSel').innerHTML=cats().map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join('')+'<option value="__new">➕ Yangi bo\'lim...</option>';
   $('#pCat').style.display='none';
   $('#pBody').innerHTML=S.products.map(function(p){
-    return '<tr><td><input value="'+esc(p.name)+'" data-pn="'+p.id+'" style="width:100%;min-width:140px"></td><td>'+esc(p.cat)+(p.cat=='Somsa'?'<br><select data-psub="'+p.id+'">'+SUBS.map(function(g){return '<option'+((p.sub||'Buyurtmaga')==g?' selected':'')+'>'+g+'</option>'}).join('')+'</select>':'')+'</td><td><input type="number" value="'+p.price+'" data-pp="'+p.id+'" style="width:100px"></td><td><input type="number" min="0" step="any" value="'+(p.list||'')+'" data-pl="'+p.id+'" placeholder="—" style="width:80px"></td><td>'+(p.use?'<small>'+esc(ruleText(p))+'</small>':'<input type="checkbox" data-pm="'+p.id+'"'+(p.meat?' checked':'')+' style="width:22px;height:22px">')+'</td><td><input type="checkbox" data-pk="'+p.id+'"'+(p.keep?' checked':'')+' style="width:22px;height:22px"></td><td><button class="btn sm bad" data-pdel="'+p.id+'">O\'chirish</button></td></tr>';
+    return '<tr><td><input value="'+esc(p.name)+'" data-pn="'+p.id+'" style="width:100%;min-width:140px"></td><td>'+esc(p.cat)+(p.cat=='Somsa'?'<br><select data-psub="'+p.id+'">'+SUBS.map(function(g){return '<option'+((p.sub||'Buyurtmaga')==g?' selected':'')+'>'+g+'</option>'}).join('')+'</select>':'')+'</td><td><input type="number" value="'+p.price+'" data-pp="'+p.id+'" style="width:100px"></td><td>'+(usesOf(p).some(function(u){return u.k=='list'})?'<input type="number" min="0" step="any" value="'+(p.list||'')+'" data-pl="'+p.id+'" placeholder="—" style="width:80px">':'<span style="color:var(--mut)">—</span>')+'</td><td>'+(p.use?'<small>'+esc(ruleText(p))+'</small>':'<input type="checkbox" data-pm="'+p.id+'"'+(p.meat?' checked':'')+' style="width:22px;height:22px">')+'</td><td><input type="checkbox" data-pk="'+p.id+'"'+(p.keep?' checked':'')+' style="width:22px;height:22px"></td><td><button class="btn sm bad" data-pdel="'+p.id+'">O\'chirish</button></td></tr>';
   }).join('');
 }
  
 /* ---------- NAZORAT (yashirin bo'lim) ---------- */
 var adminOK=false,asub='tarix',adate=today(),pin='',lockUntil=0,fails=0,adminTimer=null,taps=0,tapTimer=null;
-var TYPES={savdo:'Savdo',ombor:'Ombor',narx:'Narx o\'zgarishi',qoldiq:'Qoldiq tuzatish',pishirildi:'Mahsulot qo\'shildi',kun:'Kun yopildi',mahsulot:'Mahsulot',norma:'Norma',kirish:'Nazoratga kirish',xato:'Noto\'g\'ri kod',kod:'Kod',zaxira:'Zaxira',ochirildi:'Chek o\'chirildi',ayirildi:'Qoldiqdan ayirildi',qayta:'Eski chek chiqarildi',navbat:'Kasser navbati',eslatma:'Eslatma',chiqim:'Chiqim',qaytarish:'Qaytarish',tizim:'Tizim'};
+var TYPES={savdo:'Savdo',ombor:'Ombor',narx:'Narx o\'zgarishi',qoldiq:'Qoldiq tuzatish',pishirildi:'Mahsulot qo\'shildi',kechadan:'Kechadan qolgan',kun:'Kun yopildi',mahsulot:'Mahsulot',norma:'Norma',kirish:'Nazoratga kirish',xato:'Noto\'g\'ri kod',kod:'Kod',zaxira:'Zaxira',ochirildi:'Chek o\'chirildi',ayirildi:'Qoldiqdan ayirildi',qayta:'Eski chek chiqarildi',navbat:'Kasser navbati',eslatma:'Eslatma',chiqim:'Chiqim',qaytarish:'Qaytarish',tizim:'Tizim'};
 function susCount(){return S.audit.filter(function(a){return a.sus&&!a.rev}).length}
 function drawPad(msg){
   var dots='';for(var i=0;i<6;i++)dots+='<span style="display:inline-block;width:18px;height:18px;border-radius:50%;margin:0 6px;border:2px solid var(--ink);background:'+(i<pin.length?'var(--ink)':'transparent')+'"></span>';
@@ -1585,41 +1731,41 @@ function admChecks(){
 }
 /* kun davomida qo'shilganlar (asl soni) va ulardan ayirilganlar */
 var adv='vaqt';
-function subRecs(d){
-  return S.audit.filter(function(a){return a.type=='ayirildi'&&a.date==d}).map(function(a){
+function subRecs(f,t){
+  t=t||f;
+  return S.audit.filter(function(a){return a.type=='ayirildi'&&a.date>=f&&a.date<=t}).map(function(a){
     var x=a.data||{},m=/^(.+) −(\d+) dona qoldiqdan ayirildi \((sabab: kuydi)?/.exec(a.text),p;
-    if(x.pid!=null)return {t:a.t,by:a.by,pid:x.pid,name:x.name,n:x.n,burn:x.burn,sub:true};
+    if(x.pid!=null)return {t:a.t,date:a.date,by:a.by,pid:x.pid,name:x.name,n:x.n,burn:x.burn,sub:true,price:x.price!=null?x.price:(prod(x.pid)||{price:0}).price};
     if(!m)return null;p=S.products.filter(function(q){return q.name==m[1]})[0];
-    return {t:a.t,by:a.by,pid:p?p.id:m[1],name:m[1],n:+m[2],burn:!!m[3],sub:true};
+    return {t:a.t,date:a.date,by:a.by,pid:p?p.id:m[1],name:m[1],n:+m[2],burn:!!m[3],sub:true,price:p?p.price:0};
   }).filter(Boolean);
 }
 function admAdded(){
-  var d=adate||today(),adds=S.cook.filter(function(c){return c.date==d&&!c.corr}).map(function(c){return {t:c.t,by:c.by||'',pid:c.pid,name:c.name,n:c.dona,lists:c.lists||0}}),subs=subRecs(d);
+  var d=adate||today(),adds=S.cook.filter(function(c){return c.date==d&&!c.corr}).map(function(c){return {t:c.t,by:c.by||'',pid:c.pid,name:c.name,n:c.dona,lists:c.lists||0}}),subs=subRecs(d),lfs=leftIn(d,d).map(function(c){return {t:c.t,by:c.by||'',pid:c.pid,name:c.name,n:c.dona,lists:c.lists||0,left:true}});
   var by={},ord=[],sum=function(l){return l.reduce(function(a,x){return a+x.n},0)};
-  function row(x){if(!by[x.pid]){by[x.pid]={pid:x.pid,name:x.name,a:0,k:0,s:0,u:0,b:0,x:0};ord.push(x.pid)}return by[x.pid]}
+  function row(x){if(!by[x.pid]){by[x.pid]={pid:x.pid,name:x.name,a:0,k:0,s:0,u:0,b:0,x:0,l:0};ord.push(x.pid)}return by[x.pid]}
   adds.forEach(function(x){var r=row(x);r.a+=x.n;r.k++});
+  lfs.forEach(function(x){row(x).l+=x.n});
   subs.forEach(function(x){row(x)[x.burn?'b':'u']+=x.n});
   S.sales.forEach(function(q){
     if(q.date==d)q.items.forEach(function(i){if(by[i.id])by[i.id].s+=i.qty});
     (q.ret||[]).forEach(function(r){if(r.date==d)r.items.forEach(function(i){if(by[i.id])by[i.id].s-=i.qty})});
   });
   S.delSales.forEach(function(o){if(o.s.date==d)o.s.items.forEach(function(i){if(by[i.id])by[i.id].x+=i.qty})});
-  var cl=S.closes.filter(function(c){return c.date==d}),left=function(r){
-    var q=0,c=cl[cl.length-1];cl.forEach(function(z){(z.wo||[]).forEach(function(w){if(w.name==r.name)q+=w.qty})});
-    if(d==today())return q+(S.stock[r.pid]||0);if(!c)return null;(c.kept||[]).forEach(function(w){if(w.name==r.name)q+=w.qty});return q};
-  var rows=ord.map(function(k){return by[k]}).sort(function(a,b){return b.a-a.a}),T=function(k){return rows.reduce(function(a,r){return a+r[k]},0)},un=T('u'),bn=T('b'),dx=T('x');
+  var lz=umLeft(d),left=function(r){if(!lz)return null;return lz.reduce(function(q,x){return q+(x.id==r.pid?x.qty:0)},0)};
+  var rows=ord.map(function(k){return by[k]}).sort(function(a,b){return b.a-a.a}),T=function(k){return rows.reduce(function(a,r){return a+r[k]},0)},un=T('u'),bn=T('b'),dx=T('x'),dl=T('l');
   var red=function(v,m){return v?'<b style="color:var(--bad)">'+(m||'')+r2(v)+'</b>':'<span style="color:var(--mut)">0</span>'};
   var h=admDate()+'<div class="row" style="align-items:stretch">'+stat('Jami qo\'shildi',r2(sum(adds))+' dona','var(--ok)')+stat('Shulardan sotildi',r2(T('s'))+' dona')+stat('Sababsiz ayirildi',r2(un)+' dona',un?'var(--bad)':'')+stat('Kuydi',r2(bn)+' dona',bn?'var(--bad)':'')+'</div>'+
     '<div class="row"><button class="btn'+(adv=='vaqt'?' pri':'')+'" data-adv="vaqt" style="flex:1">🕐 Vaqt bo\'yicha</button><button class="btn'+(adv=='mahsulot'?' pri':'')+'" data-adv="mahsulot" style="flex:1">🥟 Mahsulot bo\'yicha</button></div>';
-  if(!adds.length&&!subs.length)return h+'<p style="color:var(--mut)">Bu kunda mahsulot qo\'shilmagan</p>';
+  if(!adds.length&&!subs.length&&!lfs.length)return h+'<p style="color:var(--mut)">Bu kunda mahsulot qo\'shilmagan</p>';
   if(adv=='vaqt')return h+'<div style="overflow-x:auto"><table class="adt"><thead><tr><th>Vaqti</th><th>Kim</th><th>Mahsulot</th><th class="r">Nechta</th></tr></thead><tbody>'+
-    adds.concat(subs).sort(function(a,b){return a.t-b.t}).map(function(x){return '<tr'+(x.sub?' class="mn"':'')+'><td><b>'+hm(x.t)+'</b></td><td>'+(x.by?'👤 '+esc(x.by):'—')+'</td><td><b>'+esc(x.name)+'</b>'+(x.sub?' — '+(x.burn?'🔥 kuydi':'sababsiz ayirildi'):'')+'</td><td class="r" style="white-space:nowrap"><b>'+(x.sub?'−':'+')+r2(x.n)+'</b>'+(x.lists?' <small style="color:var(--mut)">('+r2(x.lists)+' list)</small>':'')+'</td></tr>'}).join('')+'</tbody></table></div>';
-  return h+'<div style="overflow-x:auto"><table class="adt"><thead><tr><th>Mahsulot</th><th class="r">Qo\'shildi</th><th class="r">Sotildi</th><th class="r">Sababsiz ayirildi</th><th class="r">Kuydi</th>'+(dx?'<th class="r">O\'chirilgan chekda</th>':'')+'<th class="r">Qoldi</th></tr></thead><tbody>'+
-    rows.map(function(r){var q=left(r),p=prod(r.pid);return '<tr><td><b>'+esc(r.name)+'</b></td><td class="r"><b>'+r2(r.a)+'</b>'+(r.k>1?' <small style="color:var(--mut)">('+r.k+' marta)</small>':'')+'</td><td class="r">'+r2(r.s)+'</td><td class="r">'+red(r.u,'−')+'</td><td class="r">'+red(r.b,'−')+'</td>'+(dx?'<td class="r">'+red(r.x)+'</td>':'')+'<td class="r">'+(p&&p.inf?'∞':(q==null?'—':r2(q)))+'</td></tr>'}).join('')+
-    '<tr class="qt"><td>JAMI</td><td class="r">'+r2(T('a'))+'</td><td class="r">'+r2(T('s'))+'</td><td class="r">'+red(un,'−')+'</td><td class="r">'+red(bn,'−')+'</td>'+(dx?'<td class="r">'+red(dx)+'</td>':'')+'<td></td></tr></tbody></table></div>';
+    adds.concat(subs,lfs).sort(function(a,b){return a.t-b.t}).map(function(x){return '<tr'+(x.sub?' class="mn"':'')+'><td><b>'+hm(x.t)+'</b></td><td>'+(x.by?'👤 '+esc(x.by):'—')+'</td><td><b>'+esc(x.name)+'</b>'+(x.sub?' — '+(x.burn?'🔥 kuydi':'sababsiz ayirildi'):(x.left?' — ↩ kechadan qolgan':''))+'</td><td class="r" style="white-space:nowrap"><b>'+(x.sub?'−':'+')+r2(x.n)+'</b>'+'</td></tr>'}).join('')+'</tbody></table></div>';
+  return h+'<div style="overflow-x:auto"><table class="adt"><thead><tr><th>Mahsulot</th><th class="r">Qo\'shildi</th>'+(dl?'<th class="r">Kechadan</th>':'')+'<th class="r">Sotildi</th><th class="r">Sababsiz ayirildi</th><th class="r">Kuydi</th>'+(dx?'<th class="r">O\'chirilgan chekda</th>':'')+'<th class="r">Qoldi</th></tr></thead><tbody>'+
+    rows.map(function(r){var q=left(r),p=prod(r.pid);return '<tr><td><b>'+esc(r.name)+'</b></td><td class="r"><b>'+r2(r.a)+'</b>'+(r.k>1?' <small style="color:var(--mut)">('+r.k+' marta)</small>':'')+'</td>'+(dl?'<td class="r">'+r2(r.l)+'</td>':'')+'<td class="r">'+r2(r.s)+'</td><td class="r">'+red(r.u,'−')+'</td><td class="r">'+red(r.b,'−')+'</td>'+(dx?'<td class="r">'+red(r.x)+'</td>':'')+'<td class="r">'+(p&&p.inf?'∞':(q==null?'—':r2(q)))+'</td></tr>'}).join('')+
+    '<tr class="qt"><td>JAMI</td><td class="r">'+r2(T('a'))+'</td>'+(dl?'<td class="r">'+r2(dl)+'</td>':'')+'<td class="r">'+r2(T('s'))+'</td><td class="r">'+red(un,'−')+'</td><td class="r">'+red(bn,'−')+'</td>'+(dx?'<td class="r">'+red(dx)+'</td>':'')+'<td></td></tr></tbody></table></div>';
 }
 function admCash(){
-  var d=adate||today(),d0=new Date(d+'T00:00:00').getTime(),d1=d0+86400000,ks=['Naqd pul','Karta','QR kod','Click',"O'zimizniki"];
+  var d=adate||today(),d0=new Date(d+'T00:00:00').getTime(),d1=d0+86400000,ks=PORD.concat(S.sales.some(function(q){return q.own&&q.date==d})?["O'zimizniki"]:[]);
   var sh=S.shifts.filter(function(x){return x.in<d1&&(x.out||Date.now())>=d0}).sort(function(a,b){return a.in-b.in});
   var h=admDate()+'<h2>Navbatlar</h2><p style="color:var(--mut);margin-top:0">Karta, QR va Click summasini terminal va Click hisoboti bilan solishtiring. O\'chirilgan cheklar ham shu summalarning ichida.</p><div style="overflow-x:auto"><table><thead><tr><th>Kasser</th><th>Vaqti</th>'+ks.map(function(k){return '<th class="r">'+k+'</th>'}).join('')+'<th class="r">Chiqim</th><th class="r">O\'chirgan</th></tr></thead><tbody>'+
   (sh.map(function(x){
@@ -1713,11 +1859,11 @@ function show(t){
   if(t!='hisobot')sel=null;
   if(t!='admin'){adminOK=false;clearTimeout(adminTimer)}
   else{clearTimeout(adminTimer);adminTimer=setTimeout(function(){show('kassa')},300000)}
-  tab=t;
+  var was=tab;tab=t;
   document.querySelectorAll('.tab').forEach(function(e){e.classList.toggle('on',e.id=='t-'+t)});
   document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab==t)});
   setTimeout(setHeights,0);winPaint();
-  if(t=='kassa')renderKassa();if(t=='ombor')renderWh();if(t=='hisobot')renderRep();if(t=='mahsulot')renderProd();if(t=='chiqim')renderExp();if(t=='admin')renderAdmin();
+  if(t=='kassa')renderKassa();if(t=='ombor')renderWh();if(t=='hisobot')renderRep();if(t=='umumiy'){if(was!=t)umD='';renderUm()}if(t=='mahsulot')renderProd();if(t=='chiqim')renderExp();if(t=='admin')renderAdmin();
   lockPaint();
 }
 document.addEventListener('click',function(e){
@@ -1744,10 +1890,9 @@ document.addEventListener('click',function(e){
   if(d.exgo){closeModal();return show('chiqim')}
   if(d.pad)return padPress(d.pad);
   if(d.cft){
-    if(d.cft=='Naqd pul emas'){neTmp={v:cfNE?cfNE.v:'',reason:cfNE?cfNE.reason:'',who:cfNE?cfNE.who:''};return drawNE()}
+    if(d.cft=='Naqd pul emas'){neTmp={v:cfNE?cfNE.v:''};return drawNE()}
     cfSel[d.cft]=!cfSel[d.cft];return drawConfirm()}
-  if(d.nev){neTmp.v=d.nev;if(d.nev!="O'zimizniki"){neTmp.reason='';neTmp.who='';return neDone()}return drawNE()}
-  if(d.neok){var wh=($('#neWho').value||'').trim();neTmp.who=wh;neTmp.reason=$('#neReason').value||'';if(wh.length<2){toast('Kimga ekanini yozing');return}var rs=($('#neReason').value||'').trim();if(!rs){toast('Sababni yozing');return}neTmp.reason=rs;return neDone()}
+  if(d.nev){neTmp={v:d.nev};return neDone()}
   if(d.neback){return drawConfirm()}
   if(d.neclear){cfNE=null;cfSel['Naqd pul emas']=false;return drawConfirm()}
   if(d.cfrest){var oth=0;PAYS.forEach(function(k){if(k!=d.cfrest&&cfSel[k])oth+=parseFloat(cfVal[k])||0});var rm=cfTot-oth;cfVal[d.cfrest]=rm>0?String(rm):'';var el0=document.querySelector('[data-cf="'+d.cfrest+'"]');if(el0)el0.value=cfVal[d.cfrest];return cfInfo()}
@@ -1755,7 +1900,6 @@ document.addEventListener('click',function(e){
   if(d.qty)return openQty(d.qty);
   if(d.more)return openCook(d.more);
   if(d.ckk!==undefined)return cookKey(d.ckk);
-  if(d.ckm){ck.mode=d.ckm;ck.buf='';return drawCook()}
   if(d.qk!==undefined)return qtyKey(d.qk);
   if(d.sprest){var el=document.querySelector('[data-sp="'+d.sprest+'"]');var r=spVals(el),rem=splitTotal-r.sum;el.value=rem>0?rem:'';return spUpdate()}
   if(d.spok){var r2=spVals();if(r2.sum!==splitTotal)return;closeModal();return doSale(r2.o)}
@@ -1792,6 +1936,14 @@ document.addEventListener('click',function(e){
   if(d.evoid){vd={kind:'exp',id:parseInt(d.evoid),pin:''};return drawVoid()}
   if(d.vk!==undefined&&vd){return voidKey(d.vk)}
   if(d.hs){hsTab=d.hs;return renderRep()}
+  if(d.um){umv=d.um;return renderUm()}
+  if(d.umr){rpId=null;var uh=umReceipt(d.umr,umD||today());if(uh)modal(uh+'<div class="row rpa"><button class="btn pri" data-print="1">Chop etish</button><button class="btn" data-close="1">Yopish</button></div>');return}
+  if(d.lfadd)return openLeft(+d.lfadd||d.lfadd,+d.q||0);
+  if(d.lfall)return leftAll();
+  if(d.lfpick)return leftPick();
+  if(d.lfok)return doLeft();
+  if(d.lfundo){var lu=S.left.filter(function(z){return z.id==d.lfundo})[0];if(lu)modal('<h2>Bekor qilasizmi?</h2><p style="font-size:1.1em"><b>'+esc(lu.name)+' '+lu.dona+' dona</b> kassa qoldig\'idan olib tashlanadi.</p><div class="row" style="margin-top:14px"><button class="btn bad" data-lfundo2="'+lu.id+'" style="flex:1">Ha, bekor qilish</button><button class="btn" data-close="1">Yo\'q</button></div>');return}
+  if(d.lfundo2)return undoLeft(d.lfundo2);
   if(d.qp){rpId=null;var qh=qReceipt(d.qp);if(qh)modal(qh+'<div class="row rpa"><button class="btn pri" data-print="1">Chop etish</button><button class="btn" data-close="1">Yopish</button></div>');return}
   if(d.rv){rv=d.rv;return renderRep()}
   if(d.qv){qv=d.qv;return renderRep()}
@@ -1813,7 +1965,7 @@ document.addEventListener('click',function(e){
 });
 $('#confirmBtn').onclick=payPressed;
 $('#clearCart').onclick=function(){if(Date.now()<payHold)return;if(payMode)return exitPay();var n=wins[wi].n,m=winEnd();winShow();if(m)toast(n+'-mijoz oynasi yopildi')};
-$('#closeDay').onclick=closeDay;
+$('#closeDay').onclick=closeDay;$('#umNow').onclick=function(){umD='';renderUm()};
 $('#wAdd').onclick=function(){
   var n=$('#wName').value.trim();if(!n){toast('Nomini yozing');return}
   S.wh.push({id:S.whn++,name:n,unit:$('#wUnit').value.trim()||'dona',qty:0,min:parseFloat($('#wMin').value)||0,pack:parseFloat($('#wPack').value)||0});
@@ -1850,14 +2002,15 @@ document.addEventListener('change',function(e){
   if(d.fix){var fo=S.stock[d.fix]||0,fn=Math.max(0,parseFloat(t.value)||0);S.stock[d.fix]=fn;if(fo!==fn)log('qoldiq',prod(d.fix).name+': qoldiq '+fo+' → '+fn);save();return}
   if(d.pn){var pr=prod(d.pn),on=pr.name;pr.name=t.value.trim()||on;if(pr.name!==on)log('mahsulot','Nom o\'zgardi: '+on+' → '+pr.name,{sus:true,why:['Mahsulot nomi o\'zgartirildi']});save();return}
   if(d.pp){var pq=prod(d.pp),po=pq.price,pnw=Math.max(0,parseFloat(t.value)||0);pq.price=pnw;if(po!==pnw)priceLog(pq,po,pnw,'Mahsulotlar');save();return}
-  if(d.pl){var pl=prod(d.pl),lv=parseFloat(t.value);var lo=pl.list;if(lv>0)pl.list=lv;else delete pl.list;if(pl.list!==lo)log('mahsulot',pl.name+': listda '+(lo||'—')+' → '+(pl.list||'—')+' dona',{sus:!!lo,why:lo?['Listdagi son o\'zgartirildi']:[]});save();return}
+  if(d.pl){var pl=prod(d.pl),lv=parseFloat(t.value);var lo=pl.list;if(lv>0)pl.list=lv;else delete pl.list;if(pl.list!==lo)log('mahsulot',pl.name+': 1 go\'shtga '+(lo||'—')+' → '+(pl.list||'—')+' dona',{sus:!!lo,why:lo?['1 go\'shtga to\'g\'ri keladigan son o\'zgartirildi']:[]});save();return}
   if(d.psub){var ps=prod(d.psub);ps.sub=t.value;log('mahsulot',ps.name+': guruh → '+t.value);save();return}
   if(d.pk){var pk=prod(d.pk);if(t.checked)pk.keep=true;else delete pk.keep;log('mahsulot',pk.name+': kun yopilganda '+(pk.keep?'ertaga o\'tadi':'nolga tushadi'));save();return}
-  if(d.pm){var pm=prod(d.pm);pm.meat=t.checked;log('mahsulot',pm.name+': go\'sht '+(pm.meat?'ketadi':'ketmaydi'),{sus:!pm.meat,why:pm.meat?[]:['Go\'sht hisobi o\'chirib qo\'yildi']});save();if(pm.meat&&!pm.list)toast('Endi «Listda dona» ni ham yozing');return}
+  if(d.pm){var pm=prod(d.pm);pm.meat=t.checked;log('mahsulot',pm.name+': go\'sht '+(pm.meat?'ketadi':'ketmaydi'),{sus:!pm.meat,why:pm.meat?[]:['Go\'sht hisobi o\'chirib qo\'yildi']});save();renderProd();if(pm.meat&&!pm.list)toast('Endi «1 go\'shtga nechta» ni ham yozing');return}
   if(d.nm){var nv=parseFloat(t.value);if(!(nv>=0)){return renderAdmin()}var no=S.norm[d.nm];S.norm[d.nm]=nv;log('norma',prod(d.nm).name+': norma '+(no==null?'yo\'q':fmt(no))+' → '+fmt(nv));save();return renderAdmin()}
   if(t.id=='pCatSel'){$('#pCat').style.display=t.value=='__new'?'':'none';return}
   if(t.id=='eFrom'||t.id=='eTo'){if(t.id=='eFrom')eFrom=t.value||today();else eTo=t.value||eFrom;return renderExp()}
   if(t.id=='rFrom'||t.id=='rTo'){return renderRep()}
+  if(t.id=='umDate'){umD=t.value||'';return renderUm()}
   if(t.id=='qDate'){qDateSel=t.value||today();return renderRep()}
   if(t.id=='oDate'){odate=t.value||today();return renderOmborRep()}
   if(t.id=='aDate'){adate=t.value;return renderAdmin()}
